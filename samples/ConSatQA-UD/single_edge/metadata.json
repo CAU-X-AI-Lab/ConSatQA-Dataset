@@ -1,0 +1,15 @@
+{
+  "dataset": "ConSatQA-UD",
+  "structure": "single_edge",
+  "num_qa": 1000,
+  "num_unique_answers": 1000,
+  "num_evidence_files": 2000,
+  "num_graphml": 1000,
+  "num_txt": 1000,
+  "query_file": "queries/queries.csv",
+  "evidence_directory": "evidence",
+  "num_nonempty_unique_answers": 1000,
+  "rows_with_text": 1000,
+  "rows_with_answer": 1000,
+  "num_referenced_graphml": 1000
+}

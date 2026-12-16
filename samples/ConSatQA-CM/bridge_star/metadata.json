@@ -1,0 +1,15 @@
+{
+  "dataset": "ConSatQA-CM",
+  "structure": "bridge_star",
+  "num_qa": 90000,
+  "num_unique_answers": 16867,
+  "num_evidence_files": 60000,
+  "num_graphml": 30000,
+  "num_txt": 30000,
+  "query_file": "queries/queries.csv",
+  "evidence_directory": "evidence",
+  "num_nonempty_unique_answers": 16866,
+  "rows_with_text": 90000,
+  "rows_with_answer": 89998,
+  "num_referenced_graphml": 30000
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the ConSatQA manuscript and record the archive checksums used in your experiment."
+type: dataset
+title: "ConSatQA: A Benchmark for Evaluating Joint Constraint Satisfaction in Retrieval-Augmented Generation"
+authors:
+  - family-names: Zhang
+    given-names: Xiao
+  - family-names: Lv
+    given-names: Chunli
+  - family-names: Xie
+    given-names: Miao
+version: "1.0.0"
+date-released: 2026-05-05
+url: "https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset"
+license: CC-BY-4.0
+keywords:
+  - retrieval-augmented generation
+  - question answering
+  - constraint satisfaction
+  - knowledge graphs

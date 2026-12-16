@@ -1,0 +1,5 @@
+dataset,source,num_qa,mean_constraints,mean_entities,mean_evidence_triples
+ConSatQA-FB,FB15K-237,176972,3.4,5.4,6.2
+ConSatQA-UD,UD-KG,12446,3.8,4.7,7.1
+ConSatQA-CM,CPubMed-KG,93871,4.1,6.1,9.6
+Total,,283289,3.5,5.6,7.4

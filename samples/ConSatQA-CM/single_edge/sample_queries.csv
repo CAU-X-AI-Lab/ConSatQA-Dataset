@@ -1,0 +1,21 @@
+id,dataset,domain,structure,query,answer,evidence_graphml,evidence_text,source_file
+CM_single_edge_000001,ConSatQA-CM,medicine,single_edge,在出现小肠出血的情况下，通常会考虑进行哪种影像学检查？,多层螺旋CT诊断,evidence/graphml/batch_000/single_edge_00001.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000002,ConSatQA-CM,medicine,single_edge,当发现胎儿结构异常时，通常会考虑进行哪项检查？,阴道三维超声检查,evidence/graphml/batch_000/single_edge_00002.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000003,ConSatQA-CM,medicine,single_edge,如果患者被诊断为蛛网膜囊肿，通常需要进行哪种影像学检查？,常规MRI,evidence/graphml/batch_000/single_edge_00003.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000004,ConSatQA-CM,medicine,single_edge,鼻咽癌患者通常需要进行哪项检查？,脑电图检查,evidence/graphml/batch_000/single_edge_00004.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000005,ConSatQA-CM,medicine,single_edge,如果怀疑患者患有肝未分化胚胎性肉瘤，通常会考虑进行哪项影像学检查？,螺旋CT,evidence/graphml/batch_000/single_edge_00005.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000006,ConSatQA-CM,medicine,single_edge,如果怀疑有脑动脉闭塞，通常会考虑哪项影像学检查？,彩色多普勒超声,evidence/graphml/batch_000/single_edge_00006.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000007,ConSatQA-CM,medicine,single_edge,对于ASC疾病，最常用的影像学检查是什么？,超声检测,evidence/graphml/batch_000/single_edge_00007.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000008,ConSatQA-CM,medicine,single_edge,在诊断脑脓肿时，通常会考虑哪项影像学检查？,螺旋CT,evidence/graphml/batch_000/single_edge_00008.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000009,ConSatQA-CM,medicine,single_edge,在评估心外膜脂肪组织时，通常会考虑哪项影像学检查？,超声,evidence/graphml/batch_000/single_edge_00009.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000010,ConSatQA-CM,medicine,single_edge,对于先天性胆脂瘤，通常会考虑哪项影像学检查？,颞骨高分辨CT,evidence/graphml/batch_000/single_edge_00010.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000011,ConSatQA-CM,medicine,single_edge,在评估肺部病变时，通常需要进行哪种检查？,肺部CT检查,evidence/graphml/batch_000/single_edge_00011.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000012,ConSatQA-CM,medicine,single_edge,对于腰椎间盘突出，通常会考虑哪项影像学检查？,CT观察,evidence/graphml/batch_000/single_edge_00012.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000013,ConSatQA-CM,medicine,single_edge,对于Ⅲ度损伤，通常会考虑哪项影像学检查？,CT,evidence/graphml/batch_000/single_edge_00013.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000014,ConSatQA-CM,medicine,single_edge,在诊断支气管异物时，通常会采用哪种影像学检查技术？,多层螺旋CT三维重建技术,evidence/graphml/batch_000/single_edge_00014.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000015,ConSatQA-CM,medicine,single_edge,对于肺尘埃沉着病，通常会考虑进行哪项检查？,X线平片检查,evidence/graphml/batch_000/single_edge_00015.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000016,ConSatQA-CM,medicine,single_edge,对于颅内动静脉畸形，通常会考虑哪项影像学检查？,频谱多普勒,evidence/graphml/batch_000/single_edge_00016.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000017,ConSatQA-CM,medicine,single_edge,对于肾动脉重度狭窄，通常会考虑哪项影像学检查？,彩色多普勒血流显像,evidence/graphml/batch_000/single_edge_00017.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000018,ConSatQA-CM,medicine,single_edge,对于胃肠实热型AP，通常会考虑使用哪项影像学检查？,CT,evidence/graphml/batch_000/single_edge_00018.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000019,ConSatQA-CM,medicine,single_edge,如果患者出现蜘蛛膜下腔出血，通常会考虑哪项影像学检查？,颅内动脉的成像扫描,evidence/graphml/batch_000/single_edge_00019.graphml,,queries/parts/output_queries_part_1.csv
+CM_single_edge_000020,ConSatQA-CM,medicine,single_edge,在进行Child-Push A级的影像学检查时，通常会考虑哪项检查？,CT扫描,evidence/graphml/batch_000/single_edge_00020.graphml,,queries/parts/output_queries_part_1.csv

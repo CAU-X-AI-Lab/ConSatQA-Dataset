@@ -1,0 +1,38 @@
+# Constructing ConSatQA
+
+## From source graphs to questions
+
+1. **Extract structures.** ConSatQA-FB uses FB15K-237 and ConSatQA-CM uses CPubMed-KG. For ConSatQA-UD, the paper describes using an LLM to extract entity–relation triples from UltraDomain texts to form UD-KG. The same six [graph patterns](../dataset_card.md#structure-and-constraint-distribution) are used across the three sources.
+2. **Form the constraint set.** Hide the target entity and choose conditions from the selected nodes and relations. Aim for a single satisfying entity in the source graph. For Bridge-Star, choose two non-adjacent, high-degree nodes of the same type with at least one shared neighbor. Shared conditions keep both candidates plausible. Other conditions distinguish the target.
+3. **Generate a question.** The manuscript reports GPT 5.6-sol with fixed templates. The question should express every selected condition, omit the target name and avoid unsupported facts. The [illustrative templates](prompts.md) cover structure selection, natural-language generation and the Bridge-Star case.
+
+[Example of decomposing a question into conditions](assets/constraint_example.png)
+
+## Available tools
+
+The scripts cover the five complementary structures. The Bridge-Star procedure is documented through examples and prompts. The repository does not contain a complete Bridge-Star extractor, an end-to-end UltraDomain graph builder or the original model runs.
+
+| Script | Input relative to the repository root |
+|---|---|
+| [ConSatQA-FB](../scripts/generation/generate_fb_multi_structure_qa.py) | `resources/ConSatQA-FB/nodes.csv` and `edges_rewritten.csv` in the same folder |
+| [ConSatQA-CM](../scripts/generation/generate_cm_multi_structure_qa.py) | `resources/ConSatQA-CM/structured_triples.csv` |
+| [ConSatQA-UD](../scripts/generation/generate_ud_multi_structure_qa.py) | `resources/ConSatQA-UD/graphs/<domain>/graph_chunk_entity_relation.graphml` |
+| [Additional FB diversity pass](../scripts/generation/regenerate_fb_single_cycle_diverse_qa.py) | The same FB files, for single edges and cycles |
+
+The [resource ZIP](../downloads.md) includes CM and FB CSVs and 18 UD text files. To run the UD script, provide domain graphs separately using the path above or `--input-root`. The resource ZIP is for construction. The main RAG experiments use the shared passage corpus described in the [protocol](../results/README.md).
+
+## Running the scripts
+
+Only data generation needs external packages and model access. In a dedicated Python environment, install the dependencies and inspect the options first.
+
+```sh
+python -m pip install -r scripts/generation/requirements.txt
+python scripts/generation/generate_fb_multi_structure_qa.py --help
+python scripts/generation/generate_cm_multi_structure_qa.py --help
+python scripts/generation/generate_ud_multi_structure_qa.py --help
+python scripts/generation/regenerate_fb_single_cycle_diverse_qa.py --help
+```
+
+Supply `OPENAI_API_KEY` through your environment. The client uses its standard endpoint unless you set `OPENAI_BASE_URL` or pass `--base-url`. Check the destination and the data you are permitted to send before running generation. Model calls can incur charges. The helper scripts default to `gpt-4o-mini`. Choose an available model with `--model` and record its identifier. This default differs from the model reported in the paper.
+
+Generated files go under `generated/`. Use fresh `--output-root`, `--checkpoint-file` and `--error-log-file` paths for separate experiments. Keep credentials and generated files out of version control. The [release verifier](../scripts/verify_release.py) and [results analysis](../scripts/analyze_results.py) run offline using only the Python standard library.

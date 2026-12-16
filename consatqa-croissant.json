@@ -1,0 +1,743 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "description": {
+      "@container": "@language"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "name": {
+      "@container": "@language"
+    },
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "prov": "http://www.w3.org/ns/prov#"
+  },
+  "@type": "sc:Dataset",
+  "name": {
+    "en": "ConSatQA"
+  },
+  "description": {
+    "en": "ConSatQA evaluates joint constraint satisfaction in retrieval-augmented generation. Its 283,289 Chinese and English questions span 20 domains and six evidence structures. The release links questions to reference answers, GraphML subgraphs and available supporting passages."
+  },
+  "version": "1.0.0",
+  "url": "https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "keywords": [
+    "question answering",
+    "retrieval-augmented generation",
+    "multi-constraint reasoning",
+    "knowledge graphs",
+    "GraphML"
+  ],
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "name": {
+        "en": "Xiao Zhang"
+      }
+    },
+    {
+      "@type": "sc:Person",
+      "name": {
+        "en": "Chunli Lv"
+      }
+    },
+    {
+      "@type": "sc:Person",
+      "name": {
+        "en": "Miao Xie"
+      }
+    }
+  ],
+  "citeAs": "Xiao Zhang, Chunli Lv, and Miao Xie. ConSatQA: A Benchmark for Evaluating Joint Constraint Satisfaction in Retrieval-Augmented Generation. https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "consatqa-fb-zip",
+      "name": {
+        "en": "ConSatQA-FB.zip"
+      },
+      "contentUrl": "https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-FB.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "172576905 B",
+      "sha256": "74d40996cc8845eb54939098e3cd299acef7c6a41c56e2f6bf95e7355ea3b054"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "consatqa-fb-files",
+      "name": {
+        "en": "ConSatQA-FB CSV files"
+      },
+      "containedIn": {
+        "@id": "consatqa-fb-zip"
+      },
+      "encodingFormat": "text/csv",
+      "includes": "ConSatQA-Dataset/data/ConSatQA-FB/*/queries/queries.csv"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "consatqa-cm-zip",
+      "name": {
+        "en": "ConSatQA-CM.zip"
+      },
+      "contentUrl": "https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-CM.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "71046609 B",
+      "sha256": "f17359f24ec420cb7d3f627487444d1fd8a48d10c544422aff5cf0450b5cab64"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "consatqa-cm-files",
+      "name": {
+        "en": "ConSatQA-CM CSV files"
+      },
+      "containedIn": {
+        "@id": "consatqa-cm-zip"
+      },
+      "encodingFormat": "text/csv",
+      "includes": "ConSatQA-Dataset/data/ConSatQA-CM/*/queries/queries.csv"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "consatqa-ud-zip",
+      "name": {
+        "en": "ConSatQA-UD.zip"
+      },
+      "contentUrl": "https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-UD.zip",
+      "encodingFormat": "application/zip",
+      "contentSize": "100940690 B",
+      "sha256": "60e0b76905c4aa82342aee1f073e85260833c3452cc479a729f34ff2716957b5"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "consatqa-ud-files",
+      "name": {
+        "en": "ConSatQA-UD CSV files"
+      },
+      "containedIn": {
+        "@id": "consatqa-ud-zip"
+      },
+      "encodingFormat": "text/csv",
+      "includes": "ConSatQA-Dataset/data/ConSatQA-UD/*/queries/queries.csv"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "consatqa-fb",
+      "name": {
+        "en": "ConSatQA-FB"
+      },
+      "description": {
+        "en": "Normalized questions for ConSatQA-FB across all six graph patterns."
+      },
+      "key": {
+        "@id": "consatqa-fb/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-fb/id",
+          "name": {
+            "en": "id"
+          },
+          "description": {
+            "en": "Stable question identifier."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-fb-files"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-fb/dataset",
+          "name": {
+            "en": "dataset"
+          },
+          "description": {
+            "en": "Canonical subset name."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-fb-files"
+            },
+            "extract": {
+              "column": "dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-fb/domain",
+          "name": {
+            "en": "domain"
+          },
+          "description": {
+            "en": "Domain of the source material."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-fb-files"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-fb/structure",
+          "name": {
+            "en": "structure"
+          },
+          "description": {
+            "en": "Evidence graph pattern."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-fb-files"
+            },
+            "extract": {
+              "column": "structure"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-fb/query",
+          "name": {
+            "en": "query"
+          },
+          "description": {
+            "en": "Natural-language question."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-fb-files"
+            },
+            "extract": {
+              "column": "query"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-fb/answer",
+          "name": {
+            "en": "answer"
+          },
+          "description": {
+            "en": "Reference answer. Two rows in ConSatQA-CM have no answer."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-fb-files"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-fb/evidence_graphml",
+          "name": {
+            "en": "evidence_graphml"
+          },
+          "description": {
+            "en": "GraphML path relative to the structure directory."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-fb-files"
+            },
+            "extract": {
+              "column": "evidence_graphml"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-fb/evidence_text",
+          "name": {
+            "en": "evidence_text"
+          },
+          "description": {
+            "en": "Supporting passage path relative to the structure directory, empty when absent."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-fb-files"
+            },
+            "extract": {
+              "column": "evidence_text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-fb/source_file",
+          "name": {
+            "en": "source_file"
+          },
+          "description": {
+            "en": "Source CSV path relative to the structure directory."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-fb-files"
+            },
+            "extract": {
+              "column": "source_file"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "consatqa-cm",
+      "name": {
+        "en": "ConSatQA-CM"
+      },
+      "description": {
+        "en": "Normalized questions for ConSatQA-CM across all six graph patterns."
+      },
+      "key": {
+        "@id": "consatqa-cm/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-cm/id",
+          "name": {
+            "en": "id"
+          },
+          "description": {
+            "en": "Stable question identifier."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-cm-files"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-cm/dataset",
+          "name": {
+            "en": "dataset"
+          },
+          "description": {
+            "en": "Canonical subset name."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-cm-files"
+            },
+            "extract": {
+              "column": "dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-cm/domain",
+          "name": {
+            "en": "domain"
+          },
+          "description": {
+            "en": "Domain of the source material."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-cm-files"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-cm/structure",
+          "name": {
+            "en": "structure"
+          },
+          "description": {
+            "en": "Evidence graph pattern."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-cm-files"
+            },
+            "extract": {
+              "column": "structure"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-cm/query",
+          "name": {
+            "en": "query"
+          },
+          "description": {
+            "en": "Natural-language question."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-cm-files"
+            },
+            "extract": {
+              "column": "query"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-cm/answer",
+          "name": {
+            "en": "answer"
+          },
+          "description": {
+            "en": "Reference answer. Two rows in ConSatQA-CM have no answer."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-cm-files"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-cm/evidence_graphml",
+          "name": {
+            "en": "evidence_graphml"
+          },
+          "description": {
+            "en": "GraphML path relative to the structure directory."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-cm-files"
+            },
+            "extract": {
+              "column": "evidence_graphml"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-cm/evidence_text",
+          "name": {
+            "en": "evidence_text"
+          },
+          "description": {
+            "en": "Supporting passage path relative to the structure directory, empty when absent."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-cm-files"
+            },
+            "extract": {
+              "column": "evidence_text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-cm/source_file",
+          "name": {
+            "en": "source_file"
+          },
+          "description": {
+            "en": "Source CSV path relative to the structure directory."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-cm-files"
+            },
+            "extract": {
+              "column": "source_file"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "consatqa-ud",
+      "name": {
+        "en": "ConSatQA-UD"
+      },
+      "description": {
+        "en": "Normalized questions for ConSatQA-UD across all six graph patterns."
+      },
+      "key": {
+        "@id": "consatqa-ud/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-ud/id",
+          "name": {
+            "en": "id"
+          },
+          "description": {
+            "en": "Stable question identifier."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-ud-files"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-ud/dataset",
+          "name": {
+            "en": "dataset"
+          },
+          "description": {
+            "en": "Canonical subset name."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-ud-files"
+            },
+            "extract": {
+              "column": "dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-ud/domain",
+          "name": {
+            "en": "domain"
+          },
+          "description": {
+            "en": "Domain of the source material."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-ud-files"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-ud/structure",
+          "name": {
+            "en": "structure"
+          },
+          "description": {
+            "en": "Evidence graph pattern."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-ud-files"
+            },
+            "extract": {
+              "column": "structure"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-ud/query",
+          "name": {
+            "en": "query"
+          },
+          "description": {
+            "en": "Natural-language question."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-ud-files"
+            },
+            "extract": {
+              "column": "query"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-ud/answer",
+          "name": {
+            "en": "answer"
+          },
+          "description": {
+            "en": "Reference answer. Two rows in ConSatQA-CM have no answer."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-ud-files"
+            },
+            "extract": {
+              "column": "answer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-ud/evidence_graphml",
+          "name": {
+            "en": "evidence_graphml"
+          },
+          "description": {
+            "en": "GraphML path relative to the structure directory."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-ud-files"
+            },
+            "extract": {
+              "column": "evidence_graphml"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-ud/evidence_text",
+          "name": {
+            "en": "evidence_text"
+          },
+          "description": {
+            "en": "Supporting passage path relative to the structure directory, empty when absent."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-ud-files"
+            },
+            "extract": {
+              "column": "evidence_text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "consatqa-ud/source_file",
+          "name": {
+            "en": "source_file"
+          },
+          "description": {
+            "en": "Source CSV path relative to the structure directory."
+          },
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "consatqa-ud-files"
+            },
+            "extract": {
+              "column": "source_file"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rai:dataLimitations": "Bridge-Star accounts for 95.42% of rows. ConSatQA-CM has 3,871 missing TXT references and two empty answer fields. Use this benchmark for controlled evaluation only. It is unsuitable for clinical decisions.",
+  "rai:dataBiases": "The dataset inherits coverage, selection, and representation biases from the CM, FB, and UD source materials. Query generation, graph-structure sampling, answer-diversity filtering, and evidence construction may also introduce distributional biases toward entities, relations, domains, and constraint patterns that are easier to sample or validate.",
+  "rai:personalSensitiveInformation": "ConSatQA is derived from structured and textual source resources and is not intended to include private personal information. Some records may mention public entities, people, medical concepts, or other sensitive domains inherited from the sources. Users should avoid using ConSatQA to make decisions about individuals or to provide medical, legal, or other professional advice.",
+  "rai:dataUseCases": "Intended uses include evaluation of retrieval-augmented generation, evidence-grounded question answering, multi-hop and multi-constraint reasoning, graph-based retrieval, and answer verification. The dataset is not intended for direct deployment in high-stakes decision systems, clinical guidance, factual truth adjudication, or demographic inference.",
+  "rai:dataSocialImpact": "ConSatQA can support more rigorous evaluation of whether language models satisfy all constraints in complex questions, which may improve reliability of evidence-grounded systems. Potential risks include overfitting to benchmark-specific graph patterns, reinforcing source-data biases, or misusing benchmark answers in domains such as medicine without expert validation.",
+  "rai:hasSyntheticData": true,
+  "prov:wasDerivedFrom": [
+    "FB15K-237 (ConSatQA-FB)",
+    "CPubMed-KG (ConSatQA-CM)",
+    "UltraDomain via UD-KG (ConSatQA-UD)"
+  ],
+  "prov:wasGeneratedBy": "ConSatQA was generated by sampling graph structures from source resources, constructing GraphML evidence subgraphs, generating or rewriting natural-language questions, assigning gold answers, filtering for answer diversity and query quality, and normalizing all query files to the shared schema documented in docs/schema.md. The repository includes generation scripts under scripts/generation/.",
+  "datePublished": "2026-05-05",
+  "dateModified": "2026-12-16"
+}
