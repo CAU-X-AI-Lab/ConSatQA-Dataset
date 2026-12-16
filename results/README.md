@@ -1,6 +1,6 @@
 # ConSatQA evaluation and reported results
 
-The five CSV files reproduce the manuscript tables. [Archive statistics](../statistics) are computed separately from the released files. Run `python scripts/analyze_results.py` from the repository root to recompute comparisons from the table values. The script requires only the standard library.
+The five numbered CSV files reproduce the manuscript tables. [Supplementary tables](supplementary/README.md) cover partial matches, generator and budget sensitivity, graph perturbations, low-frequency domains, timing and Natural Questions. [Archive statistics](../statistics) are computed separately from the released files. Run `python scripts/analyze_results.py` from the repository root to recompute comparisons from the table values. The script requires only the standard library.
 
 | Table | Scope | File |
 |---|---|---|
@@ -14,7 +14,7 @@ The five CSV files reproduce the manuscript tables. [Archive statistics](../stat
 
 The paper evaluates all 283,289 questions without training on ConSatQA. Within each subset, RAG systems search a common collection of supporting passages. Each system builds its own index. During inference, present the question and allow retrieval. Withhold gold answers, reference subgraphs, structural labels and mappings to supporting passages. A passage can support several questions. Keep question IDs and file paths out of the text indexed for retrieval.
 
-NaiveRAG, RAPTOR, GraphRAG, KAG and LightRAG retrieve their respective top five results. MC-RAG matches query graphs against a graph it constructs from the same passage corpus. GPT 5.6-sol without retrieval provides the LLM-only comparison. The paper reports fixed generation prompts, GPT 5.6-sol, Ubuntu 22.04 and an RTX 4060 GPU.
+NaiveRAG, RAPTOR, GraphRAG, KAG and LightRAG retrieve their respective top five results. MC-RAG matches query graphs against a graph it constructs from the same passage corpus. GPT 5.6-sol without retrieval provides the LLM-only comparison. The earlier MC-RAG implementation notes (`f36d817`) describe path-dominance embeddings and an R\*-Tree index for subgraph matching. The paper reports fixed generation prompts, GPT 5.6-sol, Ubuntu 22.04 and an RTX 4060 GPU.
 
 **Answer quality.** Hit@1 measures top-answer correctness against the designated answer. Precision and recall are reported as percentages. F1 is reported on a 0–1 scale. Table 3 preserves the reported F1 values, including rounding. A correct answer alone cannot establish that the explanation addresses every constraint.
 
@@ -98,12 +98,151 @@ Table 5 uses **500 additional** Bridge-Star questions drawn from CPubMed-KG. The
 
 The conventional mean weights the first five RAG methods equally and excludes MC-RAG. It falls **8.2 percentage points** between two and six constraints while the full-match means stay within 1.02–1.08. The trend in the mean need not hold at every step for every method.
 
-For the **same 100 six-constraint questions**, applying two, four and six constraints leaves **109.37**, **5.23** and **1.02** candidates on average. For each question, average the counts over all subsets of the specified size, then average across questions. The 109.37 figure therefore measures partial matches within the six-constraint group. The 1.07 figure measures full matches in the separate two-constraint group.
+### Candidate counts for every subset size
+
+For each of the five groups of 100 additional CPubMed-KG questions, count same-type entities in the complete graph. For each question, average across all subsets of the indicated size, then average across the group. The diagonal reproduces the full-match row of Table 5. A dash marks a subset size larger than the question’s constraint count.
+
+| Total constraints | Apply 1 | Apply 2 | Apply 3 | Apply 4 | Apply 5 | Apply 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1,760.55 | 1.07 | — | — | — | — |
+| 3 | 1,593.41 | 80.25 | 1.08 | — | — | — |
+| 4 | 1,295.73 | 100.25 | 23.55 | 1.03 | — | — |
+| 5 | 1,241.16 | 93.34 | 19.95 | 2.26 | 1.02 | — |
+| 6 | 1,826.33 | 109.37 | 26.38 | 5.23 | 1.17 | 1.02 |
+
+For the same six-constraint questions, two conditions leave 109.37 candidates on average, four leave 5.23 and all six leave 1.02. The 1.07 in the first row comes from a different group of questions. [Source CSV](supplementary/partial_candidates.csv)
 
 ## Robustness
 
 - **Generator choice.** On 1,000 sampled questions, NaiveRAG, GraphRAG, LightRAG and MC-RAG retained their relative rankings across five generators with each method’s evidence and prompts fixed.
 - **Retrieval budget.** Moving from five to ten results improved conventional baselines by 0.2–0.7 percentage points. MC-RAG was excluded because it retrieves matching subgraphs without a fixed top-k budget.
+
+## Earlier supplementary experiments
+
+These runs retain the method names and settings recorded in the earlier experiments. **SgM-RAG** is the label in those records. The [current paper tables](#main-evaluation) use **MC-RAG**. Compare methods within each experiment. The earlier scores are excluded from the main results and their averages.
+
+[Open all eight tables and their CSV files](supplementary/README.md)
+
+<details>
+<summary>Generator sensitivity · Hit@1 across five generators</summary>
+
+Hit@1 on 1,000 sampled questions. Each method kept its own retrieved evidence and prompt fixed while the generator changed.
+
+| Method | GPT-5.1 | GPT-4o-mini | GLM-4-Flash | Gemini-2.5 | Qwen-3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| NaiveRAG | 15.0% | 15.5% | 14.5% | 15.1% | 14.5% |
+| GraphRAG | 35.6% | 36.3% | 33.2% | 34.7% | 33.8% |
+| LightRAG | 25.2% | 26.8% | 25.7% | 24.5% | 25.0% |
+| SgM-RAG | 77.1% | 76.2% | 75.9% | 76.6% | 75.3% |
+
+The four methods keep the same rank across all five generators. GraphRAG ranges from 33.2% to 36.3% on this sample. [Source CSV](supplementary/generators.csv)
+
+</details>
+
+<details>
+<summary>Retrieval budget · Hit@1 at k = 1, 3, 5 and 10</summary>
+
+Hit@1 on the same 1,000 questions using GPT-5.1. Each method retrieves its own top *k* results. The last column gives the change from *k* = 5 to *k* = 10 in percentage points.
+
+| Method | k=1 | k=3 | k=5 | k=10 | Δ (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| NaiveRAG | 10.2% | 13.2% | 15.0% | 15.4% | +0.4 |
+| RAPTOR | 10.1% | 10.5% | 10.5% | 10.7% | +0.2 |
+| GraphRAG | 31.6% | 34.9% | 35.6% | 35.8% | +0.2 |
+| KAG | 30.1% | 32.1% | 33.4% | 34.1% | +0.7 |
+| LightRAG | 24.9% | 25.3% | 25.2% | 25.7% | +0.5 |
+
+All five methods gain 0.2–0.7 percentage points from the larger budget. KAG has the largest gain. A fixed top-k comparison excludes the subgraph-matching method. [Source CSV](supplementary/retrieval_budget.csv)
+
+</details>
+
+<details>
+<summary>Graph perturbations · Hit@1 at three graph edit distances</summary>
+
+Hit@1 on 1,000 questions under three levels of graph edit distance (GED). These columns measure the extent of graph edits. The constraint counts in Table 5 measure a different property.
+
+| Method | GED 1 | GED 2 | GED 3 |
+| --- | ---: | ---: | ---: |
+| GraphRAG | 25.9% | 23.6% | 23.2% |
+| LightRAG | 15.2% | 14.0% | 13.3% |
+| SubgraphRAG | 33.1% | 31.9% | 31.6% |
+| HyperGraphRAG | 29.1% | 27.5% | 26.3% |
+| SgM-RAG | 80.0% | 79.2% | 43.3% |
+
+SgM-RAG changes from 80.0% to 79.2% between GED 1 and 2, then falls to 43.3% at GED 3. SubgraphRAG changes from 33.1% to 31.6% across the three levels. [Source CSV](supplementary/graph_perturbations.csv)
+
+</details>
+
+<details>
+<summary>Low-frequency domains · Hit@1 in the five smallest domains</summary>
+
+Hit@1 for the five smallest domains in ConSatQA-UD. Parentheses give question counts. The historical column “Law” maps to the release label `legal`.
+
+| Method | Cooking (129) | Biology (161) | Art (223) | Music (285) | Law (307) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| NaiveRAG | 14.4% | 15.1% | 14.8% | 14.3% | 15.1% |
+| RAPTOR | 12.5% | 12.2% | 10.8% | 13.1% | 11.6% |
+| GraphRAG | 20.0% | 19.2% | 19.1% | 18.8% | 17.9% |
+| KAG | 26.9% | 26.0% | 29.4% | 29.8% | 27.5% |
+| LightRAG | 21.8% | 18.4% | 24.3% | 19.3% | 21.6% |
+| SgM-RAG | 63.1% | 64.9% | 64.0% | 62.7% | 64.5% |
+
+The five columns cover 1,105 questions. KAG leads the five conventional baselines in each domain, with Hit@1 between 26.0% and 29.8%. [Source CSV](supplementary/low_frequency_domains.csv)
+
+</details>
+
+<details>
+<summary>Online latency · End-to-end latency for ten methods</summary>
+
+End-to-end time in seconds for four, five and six constraints. Timing includes question parsing, retrieval, subgraph assembly where applicable and answer generation. Configuration and hardware affect these measurements.
+
+| Method | 4C (s) | 5C (s) | 6C (s) |
+| --- | ---: | ---: | ---: |
+| NaiveRAG | 10.56 | 10.59 | 10.41 |
+| RAPTOR | 4.20 | 4.18 | 4.52 |
+| GraphRAG | 16.95 | 17.77 | 17.65 |
+| LightRAG | 8.94 | 9.48 | 9.56 |
+| SubgraphRAG | 17.42 | 17.95 | 18.21 |
+| HyperGraphRAG | 17.93 | 18.10 | 18.54 |
+| LinearRAG | 7.36 | 7.74 | 7.92 |
+| DyPRAG | 11.86 | 11.34 | 11.71 |
+| KAG | 13.15 | 13.92 | 14.38 |
+| SgM-RAG | 10.31 | 11.00 | 10.99 |
+
+RAPTOR has the lowest latency at each level, ranging from 4.18 to 4.52 seconds. The recorded SgM-RAG times span 10.31–11.00 seconds. [Source CSV](supplementary/online_latency.csv)
+
+</details>
+
+<details>
+<summary>Offline indexing · Indexing hours by source</summary>
+
+One-time indexing cost in hours by source. FB and CM refer to the sources for ConSatQA-FB and ConSatQA-CM. UltraDomain supplies the texts for ConSatQA-UD.
+
+| Source | GraphRAG | LightRAG | SgM-RAG |
+| --- | ---: | ---: | ---: |
+| FB | 10 | 13 | 14 |
+| UltraDomain | 21 | 23 | 28 |
+| CM | 8 | 10 | 11 |
+
+Compared with LightRAG, SgM-RAG takes one additional hour on FB, five on UltraDomain and one on CM. These costs are separate from per-question latency. [Source CSV](supplementary/offline_indexing.csv)
+
+</details>
+
+<details>
+<summary>Natural Questions · Hit@1 on an external benchmark</summary>
+
+This external evaluation uses the Natural Questions dataset and its own protocol. Compare methods within this table. Its scores do not enter the ConSatQA averages.
+
+| Method | Hit@1 |
+| --- | ---: |
+| NaiveRAG | 79.51% |
+| GraphRAG | 85.92% |
+| LightRAG | 88.41% |
+| SgM-RAG | 89.33% |
+
+The gap between SgM-RAG and LightRAG is 0.92 percentage points on this external benchmark. [Source CSV](supplementary/natural_questions.csv)
+
+</details>
 
 ## Reproducibility boundary
 

@@ -20,7 +20,7 @@ Given a knowledge graph and a requested structure type, extract compact subgraph
 
 Structure types:
 1. single_edge:
-   Select one factual edge (u, r, v). The answer is one endpoint, and the other endpoint plus the relation is the visible clues.
+   Select one factual edge (u, r, v). The answer is one endpoint, and the other endpoint and the relation provide the visible clues.
 
 2. path_4:
    Select a four-node simple path v1 - v2 - v3 - v4. The answer must be an internal node whose identity can be determined only by combining the ordered path constraints. Preserve edge order.

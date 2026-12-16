@@ -1,0 +1,6 @@
+method,ged_1,ged_2,ged_3
+GraphRAG,25.9,23.6,23.2
+LightRAG,15.2,14.0,13.3
+SubgraphRAG,33.1,31.9,31.6
+HyperGraphRAG,29.1,27.5,26.3
+SgM-RAG,80.0,79.2,43.3

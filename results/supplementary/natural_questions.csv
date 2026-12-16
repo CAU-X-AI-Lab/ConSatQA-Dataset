@@ -1,0 +1,5 @@
+method,hit_at_1_pct
+NaiveRAG,79.51
+GraphRAG,85.92
+LightRAG,88.41
+SgM-RAG,89.33
