@@ -8,3 +8,9 @@ Resource Data/
 __pycache__/
 *.pyc
 *.log
+
+# Local construction inputs, outputs and environment
+resources/
+generated/
+.env
+.env.*

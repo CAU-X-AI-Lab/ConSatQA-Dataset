@@ -283,14 +283,14 @@ def parse_args():
     parser.add_argument("--output-root", default=base.DEFAULT_CONFIG["output_root"])
     parser.add_argument(
         "--checkpoint-file",
-        default=r"D:\MCQA\FB\fb_single_cycle_diverse_qa.checkpoint.json",
+        default="generated/fb_single_cycle_diverse_qa.checkpoint.json",
     )
     parser.add_argument(
         "--error-log-file",
-        default=r"D:\MCQA\FB\fb_single_cycle_diverse_qa.errors.jsonl",
+        default="generated/fb_single_cycle_diverse_qa.errors.jsonl",
     )
-    parser.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", base.DEFAULT_CONFIG["api_key"]))
-    parser.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", base.DEFAULT_CONFIG["base_url"]))
+    parser.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY"))
+    parser.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL"))
     parser.add_argument("--model", default=base.DEFAULT_CONFIG["model"])
     parser.add_argument("--qps-limit", type=int, default=base.DEFAULT_CONFIG["qps_limit"])
     parser.add_argument("--max-workers", type=int, default=base.DEFAULT_CONFIG["max_workers"])
@@ -319,7 +319,7 @@ def main():
     except ImportError as exc:
         raise RuntimeError("Missing dependency: openai. Install with: pip install openai") from exc
     if not args.api_key:
-        raise RuntimeError("Missing API key. Fill DEFAULT_CONFIG['api_key'], set OPENAI_API_KEY, or pass --api-key.")
+        raise RuntimeError("Set OPENAI_API_KEY or pass --api-key.")
 
     output_root = Path(args.output_root)
     checkpoint_path = Path(args.checkpoint_file)

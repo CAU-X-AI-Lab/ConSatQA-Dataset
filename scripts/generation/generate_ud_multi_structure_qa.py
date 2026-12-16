@@ -27,13 +27,10 @@ from tqdm import tqdm
 
 
 DEFAULT_CONFIG = {
-    # Command line --api-key and OPENAI_API_KEY override this value.
-    "api_key": "sk-QWtRU87Af1ILa6kyJhsWzhxx1r5by3ijpbuPGTUVgvrW3LP8",
-    "input_root": r"D:\MCQA\UD\ultradomain",
-    "output_root": r"D:\MCQA\UD\UD-MultiStructure-QA",
-    "checkpoint_file": r"D:\MCQA\UD\ud_multi_structure_qa.checkpoint.json",
-    "error_log_file": r"D:\MCQA\UD\ud_multi_structure_qa.errors.jsonl",
-    "base_url": "https://ai.nengyongai.cn/v1",
+    "input_root": "resources/ConSatQA-UD/graphs",
+    "output_root": "generated/ConSatQA-UD",
+    "checkpoint_file": "generated/ud_multi_structure_qa.checkpoint.json",
+    "error_log_file": "generated/ud_multi_structure_qa.errors.jsonl",
     "model": "gpt-4o-mini",
     "qps_limit": 5,
     "max_workers": 10,
@@ -828,8 +825,8 @@ def parse_args():
     parser.add_argument("--output-root", default=DEFAULT_CONFIG["output_root"])
     parser.add_argument("--checkpoint-file", default=DEFAULT_CONFIG["checkpoint_file"])
     parser.add_argument("--error-log-file", default=DEFAULT_CONFIG["error_log_file"])
-    parser.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY", DEFAULT_CONFIG["api_key"]))
-    parser.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", DEFAULT_CONFIG["base_url"]))
+    parser.add_argument("--api-key", default=os.environ.get("OPENAI_API_KEY"))
+    parser.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL"))
     parser.add_argument("--model", default=DEFAULT_CONFIG["model"])
     parser.add_argument("--qps-limit", type=int, default=DEFAULT_CONFIG["qps_limit"])
     parser.add_argument("--max-workers", type=int, default=DEFAULT_CONFIG["max_workers"])
@@ -857,7 +854,7 @@ def main():
     except ImportError as exc:
         raise RuntimeError("Missing dependency: openai. Install with: pip install openai") from exc
     if not args.api_key:
-        raise RuntimeError("Missing API key. Set OPENAI_API_KEY, pass --api-key, or fill DEFAULT_CONFIG['api_key'].")
+        raise RuntimeError("Set OPENAI_API_KEY or pass --api-key.")
 
     input_root = Path(args.input_root)
     output_root = Path(args.output_root)
