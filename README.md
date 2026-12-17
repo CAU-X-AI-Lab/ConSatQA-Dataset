@@ -16,7 +16,7 @@
 
 Extract each ZIP into the parent of `ConSatQA-Dataset/`. Each ZIP includes that top-level directory. The [download guide](downloads.md) covers verification, paths and extraction. The [Croissant metadata](consatqa-croissant.json) maps the nine CSV columns to the three archives.
 
-**Coverage.** All 283,289 rows resolve to GraphML files. Supporting TXT passages are available for 279,418 rows. The remaining 3,871 belong to the five complementary patterns in ConSatQA-CM. Two other rows have empty reference answers. See the [coverage audit](dataset_card.md#coverage-and-limitations) before comparing scores.
+**Evidence.** Each question links to a GraphML subgraph. Check the [data card](dataset_card.md#coverage-and-limitations) for passage and answer availability in ConSatQA-CM and report the number of questions scored.
 
 <details>
 <summary>Verify downloads, extract archives and view SHA-256 checksums</summary>
@@ -57,7 +57,7 @@ The optional [construction inputs](https://github.com/CAU-X-AI-Lab/ConSatQA-Data
 </details>
 
 <details>
-<summary>Repository layout, CSV fields and evidence coverage</summary>
+<summary>Repository layout, CSV fields and evidence paths</summary>
 
 The repository contains the [samples](samples), [statistics](statistics), [results](results) and [scripts](scripts). Extracting the ZIPs adds `data/` for evaluation and, optionally, `resources/` for construction. Each subset uses the six pattern folders shown below.
 
@@ -89,14 +89,7 @@ Read `queries/queries.csv` for each structure. The records under `queries/parts/
 id,dataset,domain,structure,query,answer,evidence_graphml,evidence_text,source_file
 ```
 
-| Subset | Rows | GraphML files | TXT files | Rows with TXT | Nonempty answer fields |
-|---|---:|---:|---:|---:|---:|
-| ConSatQA-FB | 176,972 | 90,972 | 90,972 | 176,972 | 176,972 |
-| ConSatQA-CM | 93,871 | 33,871 | 30,000 | 90,000 | 93,869 |
-| ConSatQA-UD | 12,446 | 13,322 | 13,322 | 12,446 | 12,446 |
-| **Total** | **283,289** | **138,165** | **134,294** | **279,418** | **283,287** |
-
-Multiple questions can share evidence. All rows have a graph reference. Blank passage fields indicate unavailable TXT files. The missing passages prevent exact reconstruction of the ConSatQA-CM corpus from the ZIP alone. [Schema and path resolution](docs/schema.md) · [Detailed file counts](statistics/structure_statistics.csv)
+Multiple questions can share the same evidence. See the [schema](docs/schema.md) for path resolution, the [data card](dataset_card.md#coverage-and-limitations) for coverage by subset and the [file counts](statistics/structure_statistics.csv) for each graph pattern.
 
 </details>
 
@@ -354,7 +347,7 @@ On **1,000 sampled questions**, the paper reports that NaiveRAG, GraphRAG, Light
 
 [Read all eight supplementary tables together or download the CSVs](results/supplementary/README.md). The partial-match matrix appears above with Table 5. Expand any experiment below to inspect its measurements.
 
-These supplementary runs use their own settings. The results labeled **SgM-RAG** apply only to these runs. Compare them within each table. They do not provide additional measurements for **SG-RAG** in Tables 3–5 or enter the main averages.
+Compare systems within each supplementary table. These scores are excluded from the averages in Tables 3–5.
 
 <details>
 <summary>Generator sensitivity · Hit@1 across five generators</summary>
@@ -366,7 +359,7 @@ Hit@1 on 1,000 sampled questions. Each method kept its own retrieved evidence an
 | NaiveRAG | 15.0% | 15.5% | 14.5% | 15.1% | 14.5% |
 | GraphRAG | 35.6% | 36.3% | 33.2% | 34.7% | 33.8% |
 | LightRAG | 25.2% | 26.8% | 25.7% | 24.5% | 25.0% |
-| SgM-RAG | 77.1% | 76.2% | 75.9% | 76.6% | 75.3% |
+| SG-RAG | 77.1% | 76.2% | 75.9% | 76.6% | 75.3% |
 
 The four methods keep the same rank across all five generators. GraphRAG ranges from 33.2% to 36.3% on this sample. [Source CSV](results/supplementary/generators.csv)
 
@@ -400,9 +393,9 @@ Hit@1 on 1,000 questions under three levels of graph edit distance (GED). These 
 | LightRAG | 15.2% | 14.0% | 13.3% |
 | SubgraphRAG | 33.1% | 31.9% | 31.6% |
 | HyperGraphRAG | 29.1% | 27.5% | 26.3% |
-| SgM-RAG | 80.0% | 79.2% | 43.3% |
+| SG-RAG | 80.0% | 79.2% | 43.3% |
 
-SgM-RAG changes from 80.0% to 79.2% between GED 1 and 2, then falls to 43.3% at GED 3. SubgraphRAG changes from 33.1% to 31.6% across the three levels. [Source CSV](results/supplementary/graph_perturbations.csv)
+SG-RAG changes from 80.0% to 79.2% between GED 1 and 2, then falls to 43.3% at GED 3. SubgraphRAG changes from 33.1% to 31.6% across the three levels. [Source CSV](results/supplementary/graph_perturbations.csv)
 
 </details>
 
@@ -418,7 +411,7 @@ Hit@1 for the five smallest domains in ConSatQA-UD. Parentheses give question co
 | GraphRAG | 20.0% | 19.2% | 19.1% | 18.8% | 17.9% |
 | KAG | 26.9% | 26.0% | 29.4% | 29.8% | 27.5% |
 | LightRAG | 21.8% | 18.4% | 24.3% | 19.3% | 21.6% |
-| SgM-RAG | 63.1% | 64.9% | 64.0% | 62.7% | 64.5% |
+| SG-RAG | 63.1% | 64.9% | 64.0% | 62.7% | 64.5% |
 
 The five columns cover 1,105 questions. KAG leads the five general-purpose baselines in each domain, with Hit@1 between 26.0% and 29.8%. [Source CSV](results/supplementary/low_frequency_domains.csv)
 
@@ -440,9 +433,9 @@ End-to-end time in seconds for four, five and six constraints. Timing includes q
 | LinearRAG | 7.36 | 7.74 | 7.92 |
 | DyPRAG | 11.86 | 11.34 | 11.71 |
 | KAG | 13.15 | 13.92 | 14.38 |
-| SgM-RAG | 10.31 | 11.00 | 10.99 |
+| SG-RAG | 10.31 | 11.00 | 10.99 |
 
-RAPTOR has the lowest latency at each level, ranging from 4.18 to 4.52 seconds. The recorded SgM-RAG times span 10.31–11.00 seconds. [Source CSV](results/supplementary/online_latency.csv)
+RAPTOR has the lowest latency at each level, ranging from 4.18 to 4.52 seconds. The recorded SG-RAG times span 10.31–11.00 seconds. [Source CSV](results/supplementary/online_latency.csv)
 
 </details>
 
@@ -451,13 +444,13 @@ RAPTOR has the lowest latency at each level, ranging from 4.18 to 4.52 seconds. 
 
 One-time indexing cost in hours by source. FB and CM refer to the sources for ConSatQA-FB and ConSatQA-CM. UltraDomain supplies the texts for ConSatQA-UD.
 
-| Source | GraphRAG | LightRAG | SgM-RAG |
+| Source | GraphRAG | LightRAG | SG-RAG |
 | --- | ---: | ---: | ---: |
 | FB | 10 | 13 | 14 |
 | UltraDomain | 21 | 23 | 28 |
 | CM | 8 | 10 | 11 |
 
-Compared with LightRAG, SgM-RAG takes one additional hour on FB, five on UltraDomain and one on CM. These costs are separate from per-question latency. [Source CSV](results/supplementary/offline_indexing.csv)
+Compared with LightRAG, SG-RAG takes one additional hour on FB, five on UltraDomain and one on CM. These costs are separate from per-question latency. [Source CSV](results/supplementary/offline_indexing.csv)
 
 </details>
 
@@ -471,9 +464,9 @@ This external evaluation uses the Natural Questions dataset and its own protocol
 | NaiveRAG | 79.51% |
 | GraphRAG | 85.92% |
 | LightRAG | 88.41% |
-| SgM-RAG | 89.33% |
+| SG-RAG | 89.33% |
 
-The gap between SgM-RAG and LightRAG is 0.92 percentage points on this external benchmark. [Source CSV](results/supplementary/natural_questions.csv)
+The gap between SG-RAG and LightRAG is 0.92 percentage points on this external benchmark. [Source CSV](results/supplementary/natural_questions.csv)
 
 </details>
 

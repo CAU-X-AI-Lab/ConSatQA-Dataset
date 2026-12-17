@@ -18,7 +18,7 @@ python scripts/verify_release.py ConSatQA-FB.zip ConSatQA-CM.zip ConSatQA-UD.zip
 python scripts/verify_release.py ConSatQA-Resources.zip
 ```
 
-The checker reads directly from each ZIP. It validates the checksum, partition metadata, sample rows, IDs and file references. It reports the two known empty answer fields. It does not evaluate whether a passage supports a claim.
+The checker reads directly from each ZIP. It validates the checksum, partition metadata, sample rows, IDs and file references. It lists question IDs with empty answer fields. It does not evaluate whether a passage supports a claim.
 
 ## Extract
 
@@ -35,4 +35,4 @@ For a differently named clone or a directory that already contains data, extract
 
 ## File coverage
 
-Use the [manifest](statistics/archives_manifest.csv) to identify each archive by its SHA-256 digest. In the normalized CSVs, paths resolve from the structure directory. Each row references a GraphML file. The 3,871 rows without a packaged passage have an empty `evidence_text` field. Two other rows have empty reference answers. See the [schema](docs/schema.md) and [coverage audit](dataset_card.md#coverage-and-limitations).
+Use the [manifest](statistics/archives_manifest.csv) to identify each archive by its SHA-256 digest. In the normalized CSVs, paths resolve from the structure directory. Each row references a GraphML file. An empty `evidence_text` field means the archive has no matching TXT passage. See the [schema](docs/schema.md) and [coverage audit](dataset_card.md#coverage-and-limitations).

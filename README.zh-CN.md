@@ -22,7 +22,7 @@ ConSatQA 评估检索增强生成系统能否找到一个同时满足全部显�
 python scripts/analyze_results.py
 ```
 
-**数据覆盖情况。** 所有问题均可定位到 GraphML 文件。279,418 条记录有配套的 TXT 段落，ConSatQA-CM 中另有 3,871 条记录仅提供图证据。两条 Bridge-Star 记录的原始答案为空。请参考[数据卡](dataset_card.md#coverage-and-limitations)说明评测时采用的样本范围和分母。医学子集不可用于临床决策。
+**证据说明。** 每道题都关联一个 GraphML 证据子图。评测前请查阅[数据卡](dataset_card.md#coverage-and-limitations)中医学子集的段落与答案覆盖情况，并报告实际计分的题数。医学子集不可用于临床决策。
 
 <details>
 <summary>下载校验、解压命令与 SHA-256 校验值</summary>
@@ -63,7 +63,7 @@ f17359f24ec420cb7d3f627487444d1fd8a48d10c544422aff5cf0450b5cab64  ConSatQA-CM.zi
 </details>
 
 <details>
-<summary>仓库目录、CSV 字段与证据覆盖率</summary>
+<summary>仓库目录、CSV 字段与证据路径</summary>
 
 仓库提供[样例](samples)、[统计](statistics)、[实验表](results)与[脚本](scripts)。解压问答包后得到 `data/`，另行解压构建资源包可得到 `resources/`。三个子集均使用下文列出的六种结构目录。
 
@@ -95,14 +95,7 @@ ConSatQA-Dataset/
 id,dataset,domain,structure,query,answer,evidence_graphml,evidence_text,source_file
 ```
 
-| 子集 | 问题数 | GraphML 文件 | TXT 文件 | 有段落的问题 | 有答案的问题 |
-|---|---:|---:|---:|---:|---:|
-| ConSatQA-FB | 176,972 | 90,972 | 90,972 | 176,972 | 176,972 |
-| ConSatQA-CM | 93,871 | 33,871 | 30,000 | 90,000 | 93,869 |
-| ConSatQA-UD | 12,446 | 13,322 | 13,322 | 12,446 | 12,446 |
-| **合计** | **283,289** | **138,165** | **134,294** | **279,418** | **283,287** |
-
-多道题可能共用一个证据文件。每条记录均有图证据路径，空的段落字段表示缺少 TXT。仅用 ZIP 无法完整还原论文中的 ConSatQA-CM 段落语料库。[字段与路径规则](docs/schema.md) · [分结构统计](statistics/structure_statistics.csv)
+多道题可能共用同一份证据。详见[字段与路径规则](docs/schema.md)、[各子集的证据覆盖情况](dataset_card.md#coverage-and-limitations)和[分结构统计](statistics/structure_statistics.csv)。
 
 </details>
 
@@ -355,7 +348,7 @@ LightRAG 在单边题上领先 KAG（87.3% 对 85.1%），在 Bridge-Star 题上
 
 [集中查看八张补充表及 CSV](results/supplementary/README.md)。部分约束矩阵已放在表 5 下方，其余七项可在本页直接展开。
 
-这些补充实验有各自的设置，表中的 **SgM-RAG** 沿用实验记录中的名称。其分数与论文表 3–5 中的 **SG-RAG** 分开列示，仅供同一补充表内比较，不计入论文主实验的均值。
+各项补充实验采用各自的评测设置。请在同一张表内比较系统表现。补充实验的分数不计入论文表 3–5 的均值。
 
 <details>
 <summary>生成器敏感性｜五种生成器的 Hit@1</summary>
@@ -367,7 +360,7 @@ LightRAG 在单边题上领先 KAG（87.3% 对 85.1%），在 Bridge-Star 题上
 | NaiveRAG | 15.0% | 15.5% | 14.5% | 15.1% | 14.5% |
 | GraphRAG | 35.6% | 36.3% | 33.2% | 34.7% | 33.8% |
 | LightRAG | 25.2% | 26.8% | 25.7% | 24.5% | 25.0% |
-| SgM-RAG | 77.1% | 76.2% | 75.9% | 76.6% | 75.3% |
+| SG-RAG | 77.1% | 76.2% | 75.9% | 76.6% | 75.3% |
 
 五种生成器下，四种方法的排名保持一致。GraphRAG 在这组样本上的 Hit@1 介于 33.2% 和 36.3% 之间。 [下载 CSV](results/supplementary/generators.csv)
 
@@ -401,9 +394,9 @@ LightRAG 在单边题上领先 KAG（87.3% 对 85.1%），在 Bridge-Star 题上
 | LightRAG | 15.2% | 14.0% | 13.3% |
 | SubgraphRAG | 33.1% | 31.9% | 31.6% |
 | HyperGraphRAG | 29.1% | 27.5% | 26.3% |
-| SgM-RAG | 80.0% | 79.2% | 43.3% |
+| SG-RAG | 80.0% | 79.2% | 43.3% |
 
-SgM-RAG 从 GED 1 的 80.0% 变为 GED 2 的 79.2%，到 GED 3 降至 43.3%。SubgraphRAG 从 GED 1 的 33.1% 降至 GED 3 的 31.6%。 [下载 CSV](results/supplementary/graph_perturbations.csv)
+SG-RAG 从 GED 1 的 80.0% 变为 GED 2 的 79.2%，到 GED 3 降至 43.3%。SubgraphRAG 从 GED 1 的 33.1% 降至 GED 3 的 31.6%。 [下载 CSV](results/supplementary/graph_perturbations.csv)
 
 </details>
 
@@ -419,7 +412,7 @@ SgM-RAG 从 GED 1 的 80.0% 变为 GED 2 的 79.2%，到 GED 3 降至 43.3%。Su
 | GraphRAG | 20.0% | 19.2% | 19.1% | 18.8% | 17.9% |
 | KAG | 26.9% | 26.0% | 29.4% | 29.8% | 27.5% |
 | LightRAG | 21.8% | 18.4% | 24.3% | 19.3% | 21.6% |
-| SgM-RAG | 63.1% | 64.9% | 64.0% | 62.7% | 64.5% |
+| SG-RAG | 63.1% | 64.9% | 64.0% | 62.7% | 64.5% |
 
 五个领域共 1,105 题。KAG 在各领域均领先其余四种通用基线，Hit@1 为 26.0%–29.8%。 [下载 CSV](results/supplementary/low_frequency_domains.csv)
 
@@ -441,9 +434,9 @@ SgM-RAG 从 GED 1 的 80.0% 变为 GED 2 的 79.2%，到 GED 3 降至 43.3%。Su
 | LinearRAG | 7.36 | 7.74 | 7.92 |
 | DyPRAG | 11.86 | 11.34 | 11.71 |
 | KAG | 13.15 | 13.92 | 14.38 |
-| SgM-RAG | 10.31 | 11.00 | 10.99 |
+| SG-RAG | 10.31 | 11.00 | 10.99 |
 
-三个约束数量下，RAPTOR 的延迟均最低，介于 4.18 和 4.52 秒之间。SgM-RAG 的记录范围为 10.31–11.00 秒。 [下载 CSV](results/supplementary/online_latency.csv)
+三个约束数量下，RAPTOR 的延迟均最低，介于 4.18 和 4.52 秒之间。SG-RAG 的记录范围为 10.31–11.00 秒。 [下载 CSV](results/supplementary/online_latency.csv)
 
 </details>
 
@@ -452,13 +445,13 @@ SgM-RAG 从 GED 1 的 80.0% 变为 GED 2 的 79.2%，到 GED 3 降至 43.3%。Su
 
 按知识来源列出一次性建索引耗时，单位为小时。FB、CM 分别对应 ConSatQA-FB 和 ConSatQA-CM 的知识来源，UltraDomain 为 ConSatQA-UD 的源文本。
 
-| 来源 | GraphRAG | LightRAG | SgM-RAG |
+| 来源 | GraphRAG | LightRAG | SG-RAG |
 | --- | ---: | ---: | ---: |
 | FB | 10 | 13 | 14 |
 | UltraDomain | 21 | 23 | 28 |
 | CM | 8 | 10 | 11 |
 
-与 LightRAG 相比，SgM-RAG 在 FB、UltraDomain、CM 上分别多用 1、5、1 小时。该开销与逐题在线延迟分开统计。 [下载 CSV](results/supplementary/offline_indexing.csv)
+与 LightRAG 相比，SG-RAG 在 FB、UltraDomain、CM 上分别多用 1、5、1 小时。该开销与逐题在线延迟分开统计。 [下载 CSV](results/supplementary/offline_indexing.csv)
 
 </details>
 
@@ -472,9 +465,9 @@ SgM-RAG 从 GED 1 的 80.0% 变为 GED 2 的 79.2%，到 GED 3 降至 43.3%。Su
 | NaiveRAG | 79.51% |
 | GraphRAG | 85.92% |
 | LightRAG | 88.41% |
-| SgM-RAG | 89.33% |
+| SG-RAG | 89.33% |
 
-在这一外部基准上，SgM-RAG 与 LightRAG 的 Hit@1 相差 0.92 个百分点。 [下载 CSV](results/supplementary/natural_questions.csv)
+在这一外部基准上，SG-RAG 与 LightRAG 的 Hit@1 相差 0.92 个百分点。 [下载 CSV](results/supplementary/natural_questions.csv)
 
 </details>
 

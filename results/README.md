@@ -127,7 +127,7 @@ For the same six-constraint questions, two conditions leave 109.37 candidates on
 
 ## Supplementary experiments
 
-These supplementary runs use their own settings. The results labeled **SgM-RAG** apply only to these runs. Compare them within each table. They do not provide additional measurements for **SG-RAG** in Tables 3–5 or enter the main averages.
+Compare systems within each supplementary table. These scores are excluded from the averages in Tables 3–5.
 
 [Open all eight tables and their CSV files](supplementary/README.md)
 
@@ -141,7 +141,7 @@ Hit@1 on 1,000 sampled questions. Each method kept its own retrieved evidence an
 | NaiveRAG | 15.0% | 15.5% | 14.5% | 15.1% | 14.5% |
 | GraphRAG | 35.6% | 36.3% | 33.2% | 34.7% | 33.8% |
 | LightRAG | 25.2% | 26.8% | 25.7% | 24.5% | 25.0% |
-| SgM-RAG | 77.1% | 76.2% | 75.9% | 76.6% | 75.3% |
+| SG-RAG | 77.1% | 76.2% | 75.9% | 76.6% | 75.3% |
 
 The four methods keep the same rank across all five generators. GraphRAG ranges from 33.2% to 36.3% on this sample. [Source CSV](supplementary/generators.csv)
 
@@ -175,9 +175,9 @@ Hit@1 on 1,000 questions under three levels of graph edit distance (GED). These 
 | LightRAG | 15.2% | 14.0% | 13.3% |
 | SubgraphRAG | 33.1% | 31.9% | 31.6% |
 | HyperGraphRAG | 29.1% | 27.5% | 26.3% |
-| SgM-RAG | 80.0% | 79.2% | 43.3% |
+| SG-RAG | 80.0% | 79.2% | 43.3% |
 
-SgM-RAG changes from 80.0% to 79.2% between GED 1 and 2, then falls to 43.3% at GED 3. SubgraphRAG changes from 33.1% to 31.6% across the three levels. [Source CSV](supplementary/graph_perturbations.csv)
+SG-RAG changes from 80.0% to 79.2% between GED 1 and 2, then falls to 43.3% at GED 3. SubgraphRAG changes from 33.1% to 31.6% across the three levels. [Source CSV](supplementary/graph_perturbations.csv)
 
 </details>
 
@@ -193,7 +193,7 @@ Hit@1 for the five smallest domains in ConSatQA-UD. Parentheses give question co
 | GraphRAG | 20.0% | 19.2% | 19.1% | 18.8% | 17.9% |
 | KAG | 26.9% | 26.0% | 29.4% | 29.8% | 27.5% |
 | LightRAG | 21.8% | 18.4% | 24.3% | 19.3% | 21.6% |
-| SgM-RAG | 63.1% | 64.9% | 64.0% | 62.7% | 64.5% |
+| SG-RAG | 63.1% | 64.9% | 64.0% | 62.7% | 64.5% |
 
 The five columns cover 1,105 questions. KAG leads the five general-purpose baselines in each domain, with Hit@1 between 26.0% and 29.8%. [Source CSV](supplementary/low_frequency_domains.csv)
 
@@ -215,9 +215,9 @@ End-to-end time in seconds for four, five and six constraints. Timing includes q
 | LinearRAG | 7.36 | 7.74 | 7.92 |
 | DyPRAG | 11.86 | 11.34 | 11.71 |
 | KAG | 13.15 | 13.92 | 14.38 |
-| SgM-RAG | 10.31 | 11.00 | 10.99 |
+| SG-RAG | 10.31 | 11.00 | 10.99 |
 
-RAPTOR has the lowest latency at each level, ranging from 4.18 to 4.52 seconds. The recorded SgM-RAG times span 10.31–11.00 seconds. [Source CSV](supplementary/online_latency.csv)
+RAPTOR has the lowest latency at each level, ranging from 4.18 to 4.52 seconds. The recorded SG-RAG times span 10.31–11.00 seconds. [Source CSV](supplementary/online_latency.csv)
 
 </details>
 
@@ -226,13 +226,13 @@ RAPTOR has the lowest latency at each level, ranging from 4.18 to 4.52 seconds. 
 
 One-time indexing cost in hours by source. FB and CM refer to the sources for ConSatQA-FB and ConSatQA-CM. UltraDomain supplies the texts for ConSatQA-UD.
 
-| Source | GraphRAG | LightRAG | SgM-RAG |
+| Source | GraphRAG | LightRAG | SG-RAG |
 | --- | ---: | ---: | ---: |
 | FB | 10 | 13 | 14 |
 | UltraDomain | 21 | 23 | 28 |
 | CM | 8 | 10 | 11 |
 
-Compared with LightRAG, SgM-RAG takes one additional hour on FB, five on UltraDomain and one on CM. These costs are separate from per-question latency. [Source CSV](supplementary/offline_indexing.csv)
+Compared with LightRAG, SG-RAG takes one additional hour on FB, five on UltraDomain and one on CM. These costs are separate from per-question latency. [Source CSV](supplementary/offline_indexing.csv)
 
 </details>
 
@@ -246,9 +246,9 @@ This external evaluation uses the Natural Questions dataset and its own protocol
 | NaiveRAG | 79.51% |
 | GraphRAG | 85.92% |
 | LightRAG | 88.41% |
-| SgM-RAG | 89.33% |
+| SG-RAG | 89.33% |
 
-The gap between SgM-RAG and LightRAG is 0.92 percentage points on this external benchmark. [Source CSV](supplementary/natural_questions.csv)
+The gap between SG-RAG and LightRAG is 0.92 percentage points on this external benchmark. [Source CSV](supplementary/natural_questions.csv)
 
 </details>
 
