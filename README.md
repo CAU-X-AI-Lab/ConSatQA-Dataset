@@ -660,7 +660,7 @@ Please cite the manuscript and identify the release and archive checksums used i
 
 ```bibtex
 @misc{zhang2026consatqa,
-  author = {Zhang, Xiao and Lv, Chunli and Xie, Miao},
+  author = {Zhang, Xiao and Zhu, Ruixin and Lv, Chunli and Xie, Miao},
   title = {{ConSatQA}: A Benchmark for Evaluating Joint Constraint Satisfaction in Retrieval-Augmented Generation},
   year = {2026},
   howpublished = {Manuscript and dataset},

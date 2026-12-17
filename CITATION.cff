@@ -5,6 +5,8 @@ title: "ConSatQA: A Benchmark for Evaluating Joint Constraint Satisfaction in Re
 authors:
   - family-names: Zhang
     given-names: Xiao
+  - family-names: Zhu
+    given-names: Ruixin
   - family-names: Lv
     given-names: Chunli
   - family-names: Xie

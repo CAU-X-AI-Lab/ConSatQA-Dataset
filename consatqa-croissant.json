@@ -84,6 +84,12 @@
     {
       "@type": "sc:Person",
       "name": {
+        "en": "Ruixin Zhu"
+      }
+    },
+    {
+      "@type": "sc:Person",
+      "name": {
         "en": "Chunli Lv"
       }
     },
@@ -94,7 +100,7 @@
       }
     }
   ],
-  "citeAs": "Xiao Zhang, Chunli Lv, and Miao Xie. ConSatQA: A Benchmark for Evaluating Joint Constraint Satisfaction in Retrieval-Augmented Generation. https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset",
+  "citeAs": "Xiao Zhang, Ruixin Zhu, Chunli Lv, and Miao Xie. ConSatQA: A Benchmark for Evaluating Joint Constraint Satisfaction in Retrieval-Augmented Generation. https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset",
   "distribution": [
     {
       "@type": "cr:FileObject",
