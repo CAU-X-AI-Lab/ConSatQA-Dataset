@@ -2,7 +2,7 @@
 
 [Partial constraint matches](#partial-constraint-matches) · [Generator sensitivity](#generator-sensitivity) · [Retrieval budget](#retrieval-budget) · [Graph perturbations](#graph-perturbations) · [Low-frequency domains](#low-frequency-domains) · [Online latency](#online-latency) · [Offline indexing](#offline-indexing) · [Natural Questions](#natural-questions)
 
-The first table expands the candidate-count analysis in [Table 5](../table5_cardinality.csv). The next seven tables preserve the method names and settings of earlier experiments. **SgM-RAG** is the label in those records. The [current paper tables](../README.md) use **MC-RAG**. Compare methods within each experiment. The earlier scores are excluded from the main results and their averages.
+The first table expands the candidate-count analysis in [Table 5](../table5_cardinality.csv). The other seven tables document runs with settings specific to each experiment, reported separately from the [main evaluation](../README.md). The results labeled **SgM-RAG** apply only to these runs. Compare them within each table. They do not provide additional measurements for **SG-RAG** in Tables 3–5 or enter the main averages.
 
 Each CSV contains the original measurements. Hit@1 is expressed in percent, latency in seconds and indexing time in hours. The retrieval-budget change is computed from the two displayed columns. Empty candidate cells denote inapplicable combinations.
 
@@ -63,7 +63,7 @@ SgM-RAG changes from 80.0% to 79.2% between GED 1 and 2, then falls to 43.3% at 
 
 ## Low-frequency domains
 
-Hit@1 for the five smallest domains in ConSatQA-UD. Parentheses give question counts. The historical column “Law” maps to the release label `legal`.
+Hit@1 for the five smallest domains in ConSatQA-UD. Parentheses give question counts. The column “Law” maps to the release label `legal`.
 
 | Method | Cooking (129) | Biology (161) | Art (223) | Music (285) | Law (307) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -74,7 +74,7 @@ Hit@1 for the five smallest domains in ConSatQA-UD. Parentheses give question co
 | LightRAG | 21.8% | 18.4% | 24.3% | 19.3% | 21.6% |
 | SgM-RAG | 63.1% | 64.9% | 64.0% | 62.7% | 64.5% |
 
-The five columns cover 1,105 questions. KAG leads the five conventional baselines in each domain, with Hit@1 between 26.0% and 29.8%. [Source CSV](low_frequency_domains.csv)
+The five columns cover 1,105 questions. KAG leads the five general-purpose baselines in each domain, with Hit@1 between 26.0% and 29.8%. [Source CSV](low_frequency_domains.csv)
 
 ## Online latency
 
@@ -120,8 +120,8 @@ This external evaluation uses the Natural Questions dataset and its own protocol
 
 The gap between SgM-RAG and LightRAG is 0.92 percentage points on this external benchmark. [Source CSV](natural_questions.csv)
 
-## Provenance
+## Scope of the measurements
 
-The candidate matrix is preserved from README revision `f36d817` and also appears in `5d890f2`. The other seven tables come from the robustness, efficiency and external evaluation section of `5d890f2`. Values retain their original precision. These are aggregate measurements. The release does not include individual predictions or timings for these experiments.
+The diagonal of the partial-match matrix reproduces Table 5. For six-constraint questions, the paper reports the values for two, four and six applied conditions. The additional experiments retain their recorded method labels and precision. The CSVs contain aggregate measurements. Individual predictions and timings are unavailable.
 
 [Current evaluation protocol](../README.md) · [Dataset card](../../dataset_card.md) · [Project home](../../README.md)

@@ -6,7 +6,18 @@
 2. **Form the constraint set.** Hide the target entity and choose conditions from the selected nodes and relations. Aim for a single satisfying entity in the source graph. For Bridge-Star, choose two non-adjacent, high-degree nodes of the same type with at least one shared neighbor. Shared conditions keep both candidates plausible. Other conditions distinguish the target.
 3. **Generate a question.** The manuscript reports GPT 5.6-sol with fixed templates. The question should express every selected condition, omit the target name and avoid unsupported facts. The [illustrative templates](prompts.md) cover structure selection, natural-language generation and the Bridge-Star case.
 
-[Example of decomposing a question into conditions](assets/constraint_example.png)
+### Four conditions for one answer
+
+The paper asks for **one food** that meets four conditions. The third condition includes the purpose of the calcium. All four must hold for the same food.
+
+| Condition | What the explanation must establish |
+|---|---|
+| 1. Protein | The food is rich in protein. |
+| 2. Vitamin D | The food contains vitamin D. |
+| 3. Calcium for bone health | The food provides calcium that supports bone health. |
+| 4. Weight management | The food helps with weight management. |
+
+An explanation that covers only protein and vitamin D satisfies two of the four requirements. Its constraint coverage is 2/4, even if the answer itself is correct.
 
 ## Available tools
 

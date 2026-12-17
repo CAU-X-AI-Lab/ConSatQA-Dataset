@@ -44,7 +44,7 @@ A question counts as unique if exactly one entity in the underlying source graph
 | 5 | 14.5% | 7.3 | 98.8% |
 | 6 | 6.8% | 8.1 | 99.7% |
 
-[Table 2](results/table2_constraints.csv) reports aggregate shares. There are no per-row constraint-count labels in the CSVs. Graph pattern, graph size and semantic constraint count are distinct attributes.
+[Table 2](results/table2_constraints.csv) reports aggregate shares. There are no per-row constraint-count labels in the CSVs. Graph pattern, graph size and semantic constraint count are distinct attributes. For example, a [single-edge question](samples/ConSatQA-FB/single_edge/sample_queries.csv) can specify both an answer type and a relation. The aggregate distribution alone cannot establish how those elements were counted for an individual question.
 
 ## Human validation
 

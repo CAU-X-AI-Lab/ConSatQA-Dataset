@@ -1,6 +1,6 @@
 # Download and verify ConSatQA
 
-The [benchmark release](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/v1.0.0) contains three independent ZIPs. The [construction release](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/resource-data-v1) provides the upstream inputs separately. GitHub’s automatic source archives contain code, documentation and samples only.
+The [benchmark release](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/v1.0.0) contains the full set of 283,289 questions across the three subset ZIPs. Download all three for full coverage. The [construction release](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/resource-data-v1) provides the upstream inputs separately. GitHub’s automatic source archives contain code, documentation and samples only.
 
 | Download | Size | Files | Contents |
 |---|---:|---:|---|
@@ -31,8 +31,8 @@ python -m zipfile -e ConSatQA-UD.zip ..
 python -m zipfile -e ConSatQA-Resources.zip ..
 ```
 
-For a differently named clone or an older local data tree, extract into a new empty directory first. The benchmark files are under `ConSatQA-Dataset/data/ConSatQA-{FB,CM,UD}/`. Construction inputs are under `ConSatQA-Dataset/resources/ConSatQA-{FB,CM,UD}/`.
+For a differently named clone or a directory that already contains data, extract into a new empty directory first. The benchmark files are under `ConSatQA-Dataset/data/ConSatQA-{FB,CM,UD}/`. Construction inputs are under `ConSatQA-Dataset/resources/ConSatQA-{FB,CM,UD}/`.
 
-## Packaging revision of 16 December 2026
+## File coverage
 
-The two release tags now point to the revised documentation and sample layout. Use the [current manifest](statistics/archives_manifest.csv) to pin this packaging revision. Previous direct asset URLs and checksums have changed. The question IDs, wording, answer strings and evidence contents are preserved. The `dataset` column uses full subset names. Paths in normalized records resolve from the structure directory, and unavailable TXT references are blank. See the [schema](docs/schema.md) and [coverage audit](dataset_card.md#coverage-and-limitations).
+Use the [manifest](statistics/archives_manifest.csv) to identify each archive by its SHA-256 digest. In the normalized CSVs, paths resolve from the structure directory. Each row references a GraphML file. The 3,871 rows without a packaged passage have an empty `evidence_text` field. Two other rows have empty reference answers. See the [schema](docs/schema.md) and [coverage audit](dataset_card.md#coverage-and-limitations).

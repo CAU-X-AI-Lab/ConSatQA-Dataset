@@ -14,7 +14,15 @@ The five numbered CSV files reproduce the manuscript tables. [Supplementary tabl
 
 The paper evaluates all 283,289 questions without training on ConSatQA. Within each subset, RAG systems search a common collection of supporting passages. Each system builds its own index. During inference, present the question and allow retrieval. Withhold gold answers, reference subgraphs, structural labels and mappings to supporting passages. A passage can support several questions. Keep question IDs and file paths out of the text indexed for retrieval.
 
-NaiveRAG, RAPTOR, GraphRAG, KAG and LightRAG retrieve their respective top five results. MC-RAG matches query graphs against a graph it constructs from the same passage corpus. GPT 5.6-sol without retrieval provides the LLM-only comparison. The earlier MC-RAG implementation notes (`f36d817`) describe path-dominance embeddings and an R\*-Tree index for subgraph matching. The paper reports fixed generation prompts, GPT 5.6-sol, Ubuntu 22.04 and an RTX 4060 GPU.
+The evaluation distinguishes three groups of systems.
+
+| Role | System | Information used for generation |
+|---|---|---|
+| LLM-only baseline | GPT 5.6-sol | Parametric knowledge without retrieval |
+| Five general-purpose RAG baselines | NaiveRAG, RAPTOR, GraphRAG, KAG, LightRAG | Each retrieves its top five results in its own retrieval units |
+| Constraint-aware reference system | SG-RAG | Represents the constraints as a query graph and retrieves matching subgraphs from a graph built on the shared passages |
+
+SG-RAG is a task-specific reference for studying explicit constraint modeling. The five-baseline averages include only the general-purpose RAG systems. The main evaluation uses GPT 5.6-sol with fixed generation prompts on Ubuntu 22.04 with an RTX 4060 GPU.
 
 **Answer quality.** Hit@1 measures top-answer correctness against the designated answer. Precision and recall are reported as percentages. F1 is reported on a 0–1 scale. Table 3 preserves the reported F1 values, including rounding. A correct answer alone cannot establish that the explanation addresses every constraint.
 
@@ -38,7 +46,7 @@ A standardized LLM prompt scores logical coherence $L$. $C_{\mathrm{all}}$ count
 | GraphRAG | 31.8% | 31.7% | 31.8% | 0.32 | 1.43 |
 | KAG | 40.8% | 40.7% | 40.8% | 0.41 | 1.13 |
 | LightRAG | 20.3% | 20.0% | 20.4% | 0.20 | 0.93 |
-| MC-RAG | 82.5% | 82.5% | 82.5% | 0.82 | 1.86 |
+| SG-RAG | 82.5% | 82.5% | 82.5% | 0.82 | 1.86 |
 
 #### ConSatQA-CM
 
@@ -50,7 +58,7 @@ A standardized LLM prompt scores logical coherence $L$. $C_{\mathrm{all}}$ count
 | GraphRAG | 20.2% | 12.7% | 22.3% | 0.16 | 1.01 |
 | KAG | 30.2% | 30.7% | 30.3% | 0.30 | 1.51 |
 | LightRAG | 14.1% | 8.3% | 17.0% | 0.11 | 0.73 |
-| MC-RAG | 61.1% | 60.5% | 61.2% | 0.61 | 1.64 |
+| SG-RAG | 61.1% | 60.5% | 61.2% | 0.61 | 1.64 |
 
 #### ConSatQA-UD
 
@@ -62,9 +70,9 @@ A standardized LLM prompt scores logical coherence $L$. $C_{\mathrm{all}}$ count
 | GraphRAG | 18.8% | 14.1% | 20.0% | 0.17 | 1.20 |
 | KAG | 24.8% | 25.1% | 25.0% | 0.25 | 1.30 |
 | LightRAG | 17.6% | 14.0% | 18.8% | 0.16 | 0.80 |
-| MC-RAG | 61.8% | 65.0% | 67.5% | 0.66 | 1.61 |
+| SG-RAG | 61.8% | 65.0% | 67.5% | 0.66 | 1.61 |
 
-On ConSatQA-FB, RAPTOR leads the five conventional baselines on Hit@1. GraphRAG has the highest Emp.S among those five despite trailing both RAPTOR and KAG in answer accuracy. KAG leads those five in both metrics on ConSatQA-CM and ConSatQA-UD. MC-RAG leads all systems in both metrics on all three subsets.
+On ConSatQA-FB, RAPTOR leads the five general-purpose baselines on Hit@1. GraphRAG has the highest Emp.S among those five despite trailing both RAPTOR and KAG in answer accuracy. KAG leads those five in both metrics on ConSatQA-CM and ConSatQA-UD. SG-RAG has the highest Hit@1 and Emp.S on each subset. On ConSatQA-FB, RAPTOR and KAG have comparable Hit@1 (41.1% and 40.8%) and identical reported F1 (0.41), yet their Emp.S scores differ by a full point (0.13 and 1.13).
 
 ## Structure-balanced evaluation
 
@@ -77,9 +85,9 @@ The full benchmark is dominated by Bridge-Star. Table 4 samples 1,000 questions 
 | GraphRAG | 84.2% | 26.4% | 23.1% | 25.0% | 22.8% | 24.5% | 34.3% |
 | KAG | 85.1% | 36.5% | 34.8% | 33.1% | 35.3% | 31.4% | 42.7% |
 | LightRAG | 87.3% | 16.9% | 19.1% | 16.0% | 17.4% | 18.3% | 29.2% |
-| MC-RAG | 88.5% | 72.3% | 61.9% | 61.7% | 62.0% | 74.9% | 70.2% |
+| SG-RAG | 88.5% | 72.3% | 61.9% | 61.7% | 62.0% | 74.9% | 70.2% |
 
-The ordering of LightRAG and KAG reverses between single-edge (87.3% vs. 85.1%) and Bridge-Star questions (18.3% vs. 31.4%). A macro average gives each structure equal weight. It answers a different question from the naturally distributed full evaluation.
+The ordering of LightRAG and KAG reverses between single-edge (87.3% vs. 85.1%) and Bridge-Star questions (18.3% vs. 31.4%). SG-RAG and KAG reach 70.2% and 42.7% macro Hit@1 when the six patterns carry equal weight. The Hit@1 gap between SG-RAG and KAG widens from **3.4 percentage points** on single edges (88.5% vs. 85.1%) to **43.5 points** on Bridge-Star (74.9% vs. 31.4%).
 
 ## Constraint cardinality
 
@@ -93,10 +101,10 @@ Table 5 uses **500 additional** Bridge-Star questions drawn from CPubMed-KG. The
 | GraphRAG | 33% | 33% | 32% | 28% | 26% |
 | KAG | 36% | 37% | 34% | 31% | 30% |
 | LightRAG | 35% | 34% | 29% | 21% | 22% |
-| MC-RAG | 70% | 67% | 68% | 63% | 63% |
-| Conventional mean | 32.2% | 31.0% | 28.4% | 25.2% | 24.0% |
+| SG-RAG | 70% | 67% | 68% | 63% | 63% |
+| General-purpose mean | 32.2% | 31.0% | 28.4% | 25.2% | 24.0% |
 
-The conventional mean weights the first five RAG methods equally and excludes MC-RAG. It falls **8.2 percentage points** between two and six constraints while the full-match means stay within 1.02–1.08. The trend in the mean need not hold at every step for every method.
+The mean weights NaiveRAG, RAPTOR, GraphRAG, KAG and LightRAG equally. SG-RAG is reported separately. It falls **8.2 percentage points** between two and six constraints while the full-match means stay within 1.02–1.08. The trend in the mean need not hold at every step for every method.
 
 ### Candidate counts for every subset size
 
@@ -114,12 +122,12 @@ For the same six-constraint questions, two conditions leave 109.37 candidates on
 
 ## Robustness
 
-- **Generator choice.** On 1,000 sampled questions, NaiveRAG, GraphRAG, LightRAG and MC-RAG retained their relative rankings across five generators with each method’s evidence and prompts fixed.
-- **Retrieval budget.** Moving from five to ten results improved conventional baselines by 0.2–0.7 percentage points. MC-RAG was excluded because it retrieves matching subgraphs without a fixed top-k budget.
+- **Generator choice.** On 1,000 sampled questions, NaiveRAG, GraphRAG, LightRAG and SG-RAG retained their relative rankings across five generators with each method’s evidence and prompts fixed.
+- **Retrieval budget.** Moving from five to ten results improved general-purpose baselines by 0.2–0.7 percentage points. SG-RAG was excluded because it retrieves matching subgraphs without a fixed top-k budget.
 
-## Earlier supplementary experiments
+## Supplementary experiments
 
-These runs retain the method names and settings recorded in the earlier experiments. **SgM-RAG** is the label in those records. The [current paper tables](#main-evaluation) use **MC-RAG**. Compare methods within each experiment. The earlier scores are excluded from the main results and their averages.
+These supplementary runs use their own settings. The results labeled **SgM-RAG** apply only to these runs. Compare them within each table. They do not provide additional measurements for **SG-RAG** in Tables 3–5 or enter the main averages.
 
 [Open all eight tables and their CSV files](supplementary/README.md)
 
@@ -176,7 +184,7 @@ SgM-RAG changes from 80.0% to 79.2% between GED 1 and 2, then falls to 43.3% at 
 <details>
 <summary>Low-frequency domains · Hit@1 in the five smallest domains</summary>
 
-Hit@1 for the five smallest domains in ConSatQA-UD. Parentheses give question counts. The historical column “Law” maps to the release label `legal`.
+Hit@1 for the five smallest domains in ConSatQA-UD. Parentheses give question counts. The column “Law” maps to the release label `legal`.
 
 | Method | Cooking (129) | Biology (161) | Art (223) | Music (285) | Law (307) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -187,7 +195,7 @@ Hit@1 for the five smallest domains in ConSatQA-UD. Parentheses give question co
 | LightRAG | 21.8% | 18.4% | 24.3% | 19.3% | 21.6% |
 | SgM-RAG | 63.1% | 64.9% | 64.0% | 62.7% | 64.5% |
 
-The five columns cover 1,105 questions. KAG leads the five conventional baselines in each domain, with Hit@1 between 26.0% and 29.8%. [Source CSV](supplementary/low_frequency_domains.csv)
+The five columns cover 1,105 questions. KAG leads the five general-purpose baselines in each domain, with Hit@1 between 26.0% and 29.8%. [Source CSV](supplementary/low_frequency_domains.csv)
 
 </details>
 

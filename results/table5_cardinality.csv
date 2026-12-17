@@ -1,4 +1,4 @@
-constraints,questions,mean_candidates,NaiveRAG,RAPTOR,GraphRAG,KAG,LightRAG,MC-RAG
+constraints,questions,mean_candidates,NaiveRAG,RAPTOR,GraphRAG,KAG,LightRAG,SG-RAG
 2,100,1.07,26,31,33,36,35,70
 3,100,1.08,20,31,33,37,34,67
 4,100,1.03,17,30,32,34,29,68

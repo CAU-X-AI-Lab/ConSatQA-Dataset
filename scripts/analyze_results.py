@@ -19,19 +19,27 @@ def mean(values):
 
 
 def main():
-    print("Table 3 | ConSatQA-FB")
-    for row in table("table3_main.csv"):
-        if row["dataset"] == "ConSatQA-FB":
-            print(f'{row["method"]:12} Hit@1 {row["hit_at_1_pct"]}%  F1 {row["f1"]}  Emp.S {row["emp_s"]}')
+    main_rows = table("table3_main.csv")
+    for dataset in dict.fromkeys(row["dataset"] for row in main_rows):
+        print(f"Table 3 | {dataset}")
+        for row in main_rows:
+            if row["dataset"] == dataset:
+                print(f'{row["method"]:12} Hit@1 {row["hit_at_1_pct"]}%  F1 {row["f1"]}  Emp.S {row["emp_s"]}')
+        print()
 
-    print("\nTable 4 | Macro Hit@1 with equal weight for each structure")
+    print("Table 4 | Macro Hit@1 with equal weight for each structure")
+    scores = {}
     for row in table("table4_structure.csv"):
         method = row.pop("method")
         if len(row) != 6:
             raise ValueError("Expected six structures")
+        scores[method] = row
         print(f"{method:12} {mean(row.values())}%")
+    for key, label in (("single_edge", "Single edge"), ("bridge_star", "Bridge-Star")):
+        gap = Decimal(scores["SG-RAG"][key]) - Decimal(scores["KAG"][key])
+        print(f"{label} | SG-RAG minus KAG: {gap} percentage points")
 
-    print("\nTable 5 | Mean Hit@1 across the five conventional RAG systems")
+    print("\nTable 5 | Mean Hit@1 across the five general-purpose RAG baselines")
     for row in table("table5_cardinality.csv"):
         avg = mean(row[m] for m in BASELINES)
         print(f'{row["constraints"]}C  {avg}%  mean full matches {row["mean_candidates"]}')
