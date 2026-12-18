@@ -1,12 +1,12 @@
 # Download and verify ConSatQA
 
-The [benchmark release](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/v1.0.0) contains the full set of 283,289 questions across the three subset ZIPs. Download all three for full coverage. The [construction release](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/resource-data-v1) provides the upstream inputs separately. GitHub’s automatic source archives contain code, documentation and samples only.
+The [benchmark release](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/v1.0.0) contains the full set of 283,289 QA records across the three subset ZIPs. Download all three for full coverage. The [construction release](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/resource-data-v1) provides the upstream inputs separately. GitHub’s automatic source archives contain code, documentation and samples only.
 
 | Download | Size | Files | Contents |
 |---|---:|---:|---|
-| [ConSatQA-FB.zip](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-FB.zip) | 164.58 MiB | 182,133 | 176,972 general-knowledge questions |
-| [ConSatQA-CM.zip](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-CM.zip) | 67.76 MiB | 63,980 | 93,871 medical questions |
-| [ConSatQA-UD.zip](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-UD.zip) | 96.26 MiB | 26,697 | 12,446 questions across 18 domains |
+| [ConSatQA-FB.zip](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-FB.zip) | 164.58 MiB | 182,133 | 176,972 general-knowledge QA records |
+| [ConSatQA-CM.zip](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-CM.zip) | 67.76 MiB | 63,980 | 93,871 medical QA records |
+| [ConSatQA-UD.zip](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-UD.zip) | 96.26 MiB | 26,697 | 12,446 QA records across 18 domains |
 | [ConSatQA-Resources.zip](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/resource-data-v1/ConSatQA-Resources.zip) | 104.27 MiB | 21 | Construction triples, nodes, edges and domain texts |
 
 ## Verify before extraction

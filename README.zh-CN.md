@@ -2,13 +2,13 @@
 
 [English](README.md) · [数据下载](#数据下载) · [数据集概览](#数据集概览) · [字段说明](docs/schema.md) · [论文主结果](#论文主结果) · [补充实验](#补充实验) · [完整实验表](results/README.md) · [构建与提示词](#构建流程与提示词)
 
-ConSatQA 评估检索增强生成系统能否找到一个同时满足全部显式约束的答案，并在解释中逐项说明证据。论文报告了 283,289 道中英文问题，覆盖 20 个领域、6 种图结构，每题包含 2–6 项显式语义约束。数据集用于评测，没有官方训练集或开发集划分。
+**一个答案能否同时满足问题中的全部条件？系统能否逐项解释证据？** ConSatQA 用于诊断检索增强生成（RAG）系统的联合约束满足能力。基准包含 **283,289 条中英文问答记录**，覆盖 **20 个领域、6 种图结构**，每题包含 **2–6 项显式语义约束**。每条记录都链接到证据子图，多条记录可以共用一张图。没有官方训练集或开发集划分。
 
 ## 数据下载
 
-**[在 GitHub Releases 下载全部 283,289 道题](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/v1.0.0)**。全量数据由下方三个 ZIP 组成，也可以按需下载单个子集。仓库和 GitHub 自动生成的源码包仅含 360 条样例。[构建资源包](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/resource-data-v1)用于生成数据，使用问答集时无需下载。
+**[在 GitHub Releases 下载全部 283,289 条问答记录](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/v1.0.0)**。全量数据由下方三个 ZIP 组成，也可以按需下载单个子集。仓库和 GitHub 自动生成的源码包仅含 360 条样例。[构建资源包](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/resource-data-v1)用于生成数据，使用问答集时无需下载。
 
-| 子集 | 知识来源 | 语言 | 问题数 |
+| 子集 | 知识来源 | 语言 | 记录数 |
 |---|---|---|---:|
 | [ConSatQA-FB](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-FB.zip) | FB15K-237 | 英语 | 176,972 |
 | [ConSatQA-CM](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-CM.zip) | CPubMed-KG | 中文 | 93,871 |
@@ -124,7 +124,7 @@ print("Evidence edges:", len(graph.findall(".//{*}edge")))
 
 </details>
 
-Bridge-Star 占全部问题的 **95.42%**，共 270,304 道，其余五种结构合计 12,985 道。论文图 1 中，镁和锌都与骨形成、甲状腺健康有关。只有镁还同时与激素代谢和骨相关，因此在该图中只有镁满足全部条件。
+部分匹配指候选实体满足至少一项约束，但未满足全部约束。标记为 Bridge-Star 的记录共 270,304 条（**95.42%**），其余五种结构共 12,985 条。论文图 1 中，镁和锌都与骨形成、甲状腺健康有关。只有镁还同时与激素代谢和骨相关，因此在该图中只有镁满足全部条件。
 
 <p align="center"><img src="docs/assets/bridge_star.png" width="530" alt="镁和锌之间的共享条件及区分条件"></p>
 
@@ -146,19 +146,19 @@ Bridge-Star 占全部问题的 **95.42%**，共 270,304 道，其余五种结构
 
 ## 数据集概览
 
-189,418 道英文题和 93,871 道中文题覆盖通用知识、医学和 UltraDomain 的 18 个领域。ConSatQA-UD 中最小的烹饪领域有 129 题，最大的哲学领域有 1,957 题。跨子集比较时，语言、知识来源和图结构均可能影响结果。
+189,418 条英文记录和 93,871 条中文记录覆盖通用知识、医学和 UltraDomain 的 18 个领域。ConSatQA-UD 中最小的烹饪领域有 129 题，最大的哲学领域有 1,957 题。跨子集比较时，语言、知识来源和图结构均可能影响结果。
 
 <details>
 <summary>表 1｜子集统计与 20 个领域的样本分布</summary>
 
-| 子集 | 来源 | 语言 | 问题数 | 平均约束数 | 平均实体数 | 平均证据三元组数 |
+| 子集 | 来源 | 语言 | 记录数 | 平均约束数 | 平均实体数 | 平均证据三元组数 |
 |---|---|---|---:|---:|---:|---:|
 | ConSatQA-FB | FB15K-237 | 英语 | 176,972 | 3.4 | 5.4 | 6.2 |
 | ConSatQA-UD | UltraDomain via UD-KG | 英语 | 12,446 | 3.8 | 4.7 | 7.1 |
 | ConSatQA-CM | CPubMed-KG | 中文 | 93,871 | 4.1 | 6.1 | 9.6 |
 | **合计** | | | **283,289** | **3.5** | **5.6** | **7.4** |
 
-均值按论文[表 1](results/table1_subsets.csv)原值列出。[数据卡](dataset_card.md#composition)解释了总体平均约束数与按各子集显示值加权所得结果之间的差异。GraphML 中还包含上下文关系，不能直接用边数代替语义约束数。
+均值见论文[表 1](results/table1_subsets.csv)，统计口径见[数据卡](dataset_card.md#composition)。GraphML 的边包括上下文关系，边数不能直接表示显式语义约束数。
 
 <p align="center"><img src="docs/assets/domain_distribution.png" width="660" alt="三个子集和 ConSatQA-UD 的 18 个领域题量"></p>
 
@@ -215,16 +215,16 @@ Bridge-Star 占全部问题的 **95.42%**，共 270,304 道，其余五种结构
 
 - **无检索基线**使用 GPT 5.6-sol，仅依靠模型的参数知识作答。
 - **五种通用 RAG 基线**包括 NaiveRAG、RAPTOR、GraphRAG、KAG 和 LightRAG，分别取各自检索结果的前五项。
-- **面向约束的任务专用参考系统 SG-RAG** 将问题约束表示为图，从共享段落语料构建自己的知识图，并检索匹配的子图作为证据，用于研究显式约束建模的作用。
+- **约束感知参考系统 SG-RAG** 将问题约束表示为图，从共享段落语料构建自己的知识图，并检索匹配的子图作为证据，用于研究显式约束建模的作用。
 
-答案层面报告 Hit@1、Precision、Recall 和 F1。Hit@1 检查首个答案是否与参考答案匹配，可作为联合约束满足情况的间接指标。解释层面使用赋能分数 Emp.S，将逻辑连贯性得分（0–2）与正确覆盖的显式约束比例（0–1）相加。
+Hit@1 检查首个答案是否与参考答案匹配，是联合约束满足情况的间接指标。对每个系统和子集，将精确率 P 和召回率 R 转为 0–1 范围的小数，再计算 **F1 = 2PR/(P + R)**，结果保留两位小数。解释质量得分 Emp.S 将逻辑连贯性（0–2）与正确覆盖的显式约束比例（0–1）相加。
 
 <details>
 <summary>评测配置、Emp.S 计算示例与人工评分相关性</summary>
 
 所有系统均未在 ConSatQA 上训练。主实验使用 GPT 5.6-sol 和固定的生成提示词，运行环境为 Ubuntu 22.04 和 RTX 4060 GPU。
 
-**Emp.S = L + C<sub>sat</sub> / C<sub>all</sub>**（公式 1）。标准化评分提示词给出 0–2 分的逻辑连贯性得分 *L*。覆盖率为正确解释的条件数除以显式条件总数。例如逻辑得分为 1.5，正确覆盖四项中的三项，Emp.S 为 **2.25 分**，满分 3 分。在 1,000 道抽样问题上，Emp.S 与人工评分的 Spearman 相关系数为 **ρ = 0.91**（*p* < 10⁻⁶）。
+**Emp.S = L + C<sub>sat</sub> / C<sub>all</sub>**（公式 1）。标准化评分提示词给出 0–2 分的逻辑连贯性得分 *L*。覆盖率为正确解释的条件数除以显式条件总数。以图 1 为例，两个回答都将镁排在首位，Hit@1 均为 1。若解释分别正确覆盖 2/4 和 4/4 项约束，且逻辑连贯性得分相同，则 Emp.S 相差 0.5 分，满分为 3 分。在 1,000 道抽样问题上，Emp.S 与人工评分的 Spearman 相关系数为 **ρ = 0.91**（*p* < 10⁻⁶）。
 
 [评测说明与复现范围](results/README.md#reproducibility-boundary)列出了未随附的逐题预测及抽样 ID。报告新实验时请注明排除规则、答案规范化、检索设置和实际样本数。
 
@@ -236,19 +236,21 @@ Bridge-Star 占全部问题的 **95.42%**，共 270,304 道，其余五种结构
 
 ### 全量评测
 
-[全量实验](results/table3_main.csv)覆盖 283,289 道题。在 ConSatQA-FB 上，RAPTOR 和 KAG 的 Hit@1 分别为 41.1% 和 40.8%，F1 同为 0.41，Emp.S 分别为 0.13 和 1.13。GraphRAG 的 Hit@1 低于 KAG（31.8% 对 40.8%），Emp.S 则高于 KAG（1.43 对 1.13）。
+论文主评测覆盖 **283,289 条问答记录**。核验解释时，先从问题中识别显式约束，再在参考子图中找到逐项支持的事实三元组，检查生成解释是否正确覆盖这些约束。
 
-<p align="center"><img src="docs/assets/fb_results.png" width="835" alt="ConSatQA-FB 上七种方法的 Hit@1 和解释质量得分"></p>
+在 **ConSatQA-UD** 上，GraphRAG 和 LightRAG 的 Hit@1 接近（18.9% 和 18.5%），F1 保留两位小数后均为 0.17，Emp.S 却分别为 1.21 和 0.82。在 **ConSatQA-FB** 上，RAPTOR 的 Hit@1 高于 KAG（43.6% 对 41.0%），Emp.S 则低于 KAG（0.15 对 1.13）。仅按答案准确率排序会掩盖解释质量的差异。
+
+<p align="center"><img src="docs/assets/table3_comparison.png" width="835" alt="表 3 中 UD 上 GraphRAG 与 LightRAG 的 F1 舍入后相同，FB 上 RAPTOR 与 KAG 按两项指标排序时名次反转。"></p>
 
 | 方法 | ConSatQA-FB Hit@1 | ConSatQA-CM Hit@1 | ConSatQA-UD Hit@1 |
 |---|---:|---:|---:|
-| GPT 5.6-sol（无检索） | 19.1% | 6.5% | 10.0% |
-| NaiveRAG | 14.8% | 14.2% | 14.4% |
-| RAPTOR | 41.1% | 9.5% | 10.7% |
-| GraphRAG | 31.8% | 20.2% | 18.8% |
-| KAG | 40.8% | 30.2% | 24.8% |
-| LightRAG | 20.3% | 14.1% | 17.6% |
-| SG-RAG | **82.5%** | **61.1%** | **61.8%** |
+| GPT 5.6-sol（无检索） | 18.9% | 7.1% | 11.1% |
+| NaiveRAG | 16.7% | 15.2% | 16.4% |
+| RAPTOR | 43.6% | 10.0% | 11.7% |
+| GraphRAG | 33.1% | 21.4% | 18.9% |
+| KAG | 41.0% | 30.3% | 25.8% |
+| LightRAG | 21.3% | 15.3% | 18.5% |
+| SG-RAG | **83.5%** | **62.7%** | **62.4%** |
 
 #### 表 3｜三个子集的 Hit@1、Precision、Recall、F1 与 Emp.S
 
@@ -258,37 +260,37 @@ Bridge-Star 占全部问题的 **95.42%**，共 270,304 道，其余五种结构
 
 | 方法 | Hit@1 | Precision | Recall | F1 | Emp.S |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT 5.6-sol | 19.1% | 17.8% | 19.2% | 0.18 | 0.41 |
-| NaiveRAG | 14.8% | 14.5% | 15.1% | 0.15 | 0.78 |
-| RAPTOR | 41.1% | 40.6% | 41.1% | 0.41 | 0.13 |
-| GraphRAG | 31.8% | 31.7% | 31.8% | 0.32 | 1.43 |
-| KAG | 40.8% | 40.7% | 40.8% | 0.41 | 1.13 |
-| LightRAG | 20.3% | 20.0% | 20.4% | 0.20 | 0.93 |
-| SG-RAG | 82.5% | 82.5% | 82.5% | 0.82 | 1.86 |
+| GPT 5.6-sol | 18.9% | 20.8% | 20.2% | 0.20 | 0.44 |
+| NaiveRAG | 16.7% | 15.5% | 17.1% | 0.16 | 0.83 |
+| RAPTOR | 43.6% | 42.6% | 44.1% | 0.43 | 0.15 |
+| GraphRAG | 33.1% | 30.7% | 33.6% | 0.32 | 1.44 |
+| KAG | 41.0% | 40.9% | 41.7% | 0.41 | 1.13 |
+| LightRAG | 21.3% | 22.0% | 22.1% | 0.22 | 0.96 |
+| SG-RAG | 83.5% | 83.6% | 83.6% | 0.84 | 1.89 |
 
 **ConSatQA-CM**
 
 | 方法 | Hit@1 | Precision | Recall | F1 | Emp.S |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT 5.6-sol | 6.5% | 15.3% | 6.5% | 0.09 | 0.19 |
-| NaiveRAG | 14.2% | 8.2% | 17.2% | 0.11 | 0.56 |
-| RAPTOR | 9.5% | 8.7% | 9.5% | 0.09 | 0.10 |
-| GraphRAG | 20.2% | 12.7% | 22.3% | 0.16 | 1.01 |
-| KAG | 30.2% | 30.7% | 30.3% | 0.30 | 1.51 |
-| LightRAG | 14.1% | 8.3% | 17.0% | 0.11 | 0.73 |
-| SG-RAG | 61.1% | 60.5% | 61.2% | 0.61 | 1.64 |
+| GPT 5.6-sol | 7.1% | 17.2% | 7.1% | 0.10 | 0.20 |
+| NaiveRAG | 15.2% | 9.3% | 18.4% | 0.12 | 0.59 |
+| RAPTOR | 10.0% | 9.5% | 11.6% | 0.10 | 0.11 |
+| GraphRAG | 21.4% | 14.7% | 22.7% | 0.18 | 1.11 |
+| KAG | 30.3% | 30.4% | 30.9% | 0.31 | 1.51 |
+| LightRAG | 15.3% | 9.4% | 17.2% | 0.12 | 0.76 |
+| SG-RAG | 62.7% | 62.3% | 62.9% | 0.63 | 1.65 |
 
 **ConSatQA-UD**
 
 | 方法 | Hit@1 | Precision | Recall | F1 | Emp.S |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT 5.6-sol | 10.0% | 8.4% | 11.1% | 0.10 | 0.28 |
-| NaiveRAG | 14.4% | 12.2% | 15.7% | 0.14 | 0.68 |
-| RAPTOR | 10.7% | 9.7% | 11.4% | 0.10 | 0.12 |
-| GraphRAG | 18.8% | 14.1% | 20.0% | 0.17 | 1.20 |
-| KAG | 24.8% | 25.1% | 25.0% | 0.25 | 1.30 |
-| LightRAG | 17.6% | 14.0% | 18.8% | 0.16 | 0.80 |
-| SG-RAG | 61.8% | 65.0% | 67.5% | 0.66 | 1.61 |
+| GPT 5.6-sol | 11.1% | 9.4% | 12.3% | 0.11 | 0.29 |
+| NaiveRAG | 16.4% | 14.3% | 17.5% | 0.16 | 0.70 |
+| RAPTOR | 11.7% | 10.7% | 12.3% | 0.11 | 0.14 |
+| GraphRAG | 18.9% | 14.6% | 20.1% | 0.17 | 1.21 |
+| KAG | 25.8% | 26.1% | 26.7% | 0.26 | 1.31 |
+| LightRAG | 18.5% | 16.2% | 18.9% | 0.17 | 0.82 |
+| SG-RAG | 62.4% | 66.1% | 66.2% | 0.66 | 1.63 |
 
 在五种通用 RAG 基线中，RAPTOR 在 ConSatQA-FB 的 Hit@1 最高，KAG 在 ConSatQA-CM 和 ConSatQA-UD 的 Hit@1 最高。SG-RAG 在三个子集上的 Hit@1 和 Emp.S 均为表内最高。
 
@@ -307,11 +309,11 @@ Bridge-Star 占全量题目的 95.42%。[表 4](results/table4_structure.csv)从
 | LightRAG | 87.3% | 16.9% | 19.1% | 16.0% | 17.4% | 18.3% | 29.2% |
 | SG-RAG | 88.5% | 72.3% | 61.9% | 61.7% | 62.0% | 74.9% | 70.2% |
 
-LightRAG 在单边题上领先 KAG（87.3% 对 85.1%），在 Bridge-Star 题上则落后（18.3% 对 31.4%）。SG-RAG 与 KAG 的宏平均 Hit@1 分别为 **70.2%** 和 **42.7%**。SG-RAG 与 KAG 的 Hit@1 差距从单边题的 **3.4 个百分点**（88.5% 对 85.1%）扩大到 Bridge-Star 题的 **43.5 个百分点**（74.9% 对 31.4%）。
+LightRAG 在单边题上领先 KAG（87.3% 对 85.1%），在 Bridge-Star 题上则落后（18.3% 对 31.4%）。SG-RAG 与 KAG 的宏平均 Hit@1 分别为 **70.2%** 和 **42.7%**。SG-RAG 与 KAG 的 Hit@1 差距从单边题的 **3.4 个百分点**（88.5% 对 85.1%）扩大到 Bridge-Star 题的 **43.5 个百分点**（74.9% 对 31.4%）。其余四种结构的差距为 26.7–35.8 个百分点。
 
 ### 约束数量与表现
 
-[表 5](results/table5_cardinality.csv)使用 CPubMed-KG **额外构建的 500 道 Bridge-Star 问题**，每组 100 题，不计入全量的 283,289 题。每题有一项目标特有条件及一至五项共享条件。首行统计完整图中满足所有条件的同类型实体数量均值，其余各行为 Hit@1。
+[表 5](results/table5_cardinality.csv)使用 CPubMed-KG **额外构建的 500 道 Bridge-Star 问题**，每组 100 题，不计入全量的 283,289 条问答记录。每题有一项目标特有条件及一至五项共享条件。首行统计完整图中满足所有条件的同类型实体数量均值，其余各行为 Hit@1。
 
 | 指标或方法 | 2 项 | 3 项 | 4 项 | 5 项 | 6 项 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -324,7 +326,7 @@ LightRAG 在单边题上领先 KAG（87.3% 对 85.1%），在 Bridge-Star 题上
 | SG-RAG | 70% | 67% | 68% | 63% | 63% |
 | 五种通用基线均值 | 32.2% | 31.0% | 28.4% | 25.2% | 24.0% |
 
-约束数从两项增加至六项时，五种通用 RAG 方法的平均 Hit@1 从 **32.2% 降至 24.0%**。各组完整匹配的候选数均值为 1.02–1.08。下方矩阵展示只应用部分约束时剩余的候选数。
+SG-RAG 在各组的 Hit@1 均最高，六约束组为 63%，低于两约束组的 70%。约束数从两项增加至六项时，五种通用 RAG 方法的平均 Hit@1 从 **32.2% 降至 24.0%**。各组完整匹配的候选数均值为 1.02–1.08。下方矩阵统计满足所选约束的候选数，其中包括满足全部约束的实体。
 
 #### 部分约束下的候选数矩阵
 
@@ -348,7 +350,7 @@ LightRAG 在单边题上领先 KAG（87.3% 对 85.1%），在 Bridge-Star 题上
 
 [集中查看八张补充表及 CSV](results/supplementary/README.md)。部分约束矩阵已放在表 5 下方，其余七项可在本页直接展开。
 
-各项补充实验采用各自的评测设置。请在同一张表内比较系统表现。补充实验的分数不计入论文表 3–5 的均值。
+各项补充实验采用各自的评测设置。请在同一张表内比较系统表现。生成器和检索预算实验使用 1,000 道抽样问题。表 3 的主评测使用 GPT 5.6-sol，补充实验的分数不计入论文表 3–5 的均值。
 
 <details>
 <summary>生成器敏感性｜五种生成器的 Hit@1</summary>
@@ -477,7 +479,7 @@ SG-RAG 从 GED 1 的 80.0% 变为 GED 2 的 79.2%，到 GED 3 降至 43.3%。Sub
 2. **选择约束。** 隐藏目标实体。共享条件使两个核心节点都成为合理候选，目标特有条件用来区分两者。[答案唯一率](#约束数量与人工验证)衡量底层图中只有一个实体满足全部条件的问题比例。
 3. **生成问题。** 论文使用 GPT 5.6-sol 和固定提示词模板将所有选定条件转述为自然语言问题，问题中不出现目标实体名称。
 
-[ConSatQA-FB](scripts/generation/generate_fb_multi_structure_qa.py)、[ConSatQA-CM](scripts/generation/generate_cm_multi_structure_qa.py) 和 [ConSatQA-UD](scripts/generation/generate_ud_multi_structure_qa.py) 的生成脚本覆盖五种补充结构。有关输入、依赖及 [FB 额外生成步骤](scripts/generation/regenerate_fb_single_cycle_diverse_qa.py)，请参阅[构建说明](docs/construction.md)。辅助脚本默认使用 `gpt-4o-mini`，可用 `--model` 指定模型。对于 Bridge-Star，仓库提供示例与模板，尚未提供完整提取程序。下列[英文模板](docs/prompts.md)展示构建阶段如何使用目标实体，并在生成的问题中隐藏答案。
+[ConSatQA-FB](scripts/generation/generate_fb_multi_structure_qa.py)、[ConSatQA-CM](scripts/generation/generate_cm_multi_structure_qa.py) 和 [ConSatQA-UD](scripts/generation/generate_ud_multi_structure_qa.py) 的生成脚本覆盖五种补充结构。有关输入、依赖及 [FB 额外生成步骤](scripts/generation/regenerate_fb_single_cycle_diverse_qa.py)，请参阅[构建说明](docs/construction.md)。使用论文中的生成模型时，请明确指定 `--model gpt-5.6-sol`。辅助脚本默认使用 `gpt-4o-mini`。对于 Bridge-Star，仓库提供示例与模板，尚未提供完整提取程序。下列[英文模板](docs/prompts.md)展示构建阶段如何使用目标实体，并在生成的问题中隐藏答案。
 
 <details>
 <summary>提取结构化证据子图</summary>

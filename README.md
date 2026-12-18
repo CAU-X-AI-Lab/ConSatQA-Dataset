@@ -1,14 +1,14 @@
 # ConSatQA: A Benchmark for Evaluating Joint Constraint Satisfaction in Retrieval-Augmented Generation
 
-**Can a retrieval-augmented generation system find one answer that satisfies every condition in a question, and explain how it does so?** ConSatQA pairs factual questions with reference answers and evidence graphs so researchers can check each condition. The benchmark covers **283,289 questions** in Chinese and English across **20 domains**, **six graph patterns** and **2–6 explicit constraints** per question as reported in the paper.
+**Can a retrieval-augmented generation system identify one answer that satisfies every condition and explain the evidence for each?** ConSatQA evaluates joint constraint satisfaction across **283,289 Chinese and English QA records**, **20 domains** and **six graph patterns**. Each question has **2–6 explicit semantic constraints**. Each record links to a reference subgraph, and multiple records can share a graph.
 
 [Download](#download) · [Try a question](#try-a-question) · [Dataset](#dataset-overview) · [Evaluation](#evaluation) · [Results](#results) · [Supplementary experiments](#supplementary-experiments) · [Construction and citation](#construction-and-citation) · [Dataset card](dataset_card.md) · [Schema](docs/schema.md) · [中文说明](README.zh-CN.md)
 
 ## Download
 
-**[Full dataset on GitHub Releases · 283,289 questions](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/v1.0.0)**. Download all three ZIPs for the full benchmark, or choose one subset below. The repository and GitHub’s automatic source archives contain only 360 sample rows. [Construction resources](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/resource-data-v1) are optional.
+**[Full dataset on GitHub Releases · 283,289 QA records](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/v1.0.0)**. Download all three ZIPs for the full benchmark, or choose one subset below. The repository and GitHub’s automatic source archives contain only 360 sample rows. [Construction resources](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/tag/resource-data-v1) are optional.
 
-| Subset | Source | Language | Questions | ZIP |
+| Subset | Source | Language | QA records | ZIP |
 |---|---|---|---:|---:|
 | ConSatQA-FB | FB15K-237 | English | 176,972 | [164.58 MiB](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-FB.zip) |
 | ConSatQA-CM | CPubMed-KG | Chinese | 93,871 | [67.76 MiB](https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset/releases/download/v1.0.0/ConSatQA-CM.zip) |
@@ -117,15 +117,17 @@ graph = ElementTree.parse(folder / row["evidence_graphml"])
 print("Evidence edges:", len(graph.findall(".//{*}edge")))
 ```
 
+To verify an explanation, locate the graph facts supporting each of the four conditions and check which ones the explanation addresses. The reference graph is for evaluation only.
+
 The [samples](samples) contain 20 rows per subset and pattern, 360 in total. Only the example above includes its evidence in Git. The ZIPs provide the remaining records and all available evidence files.
 
 ## What makes a partial match?
 
-For each condition, collect the entities that satisfy it. A valid answer lies in the intersection of all those sets. A **Bridge-Star** graph gives two candidates shared neighbors and adds distinguishing evidence for the target. In the paper’s example, both Magnesium and Zinc connect to Bone Formation and Thyroid Health. Only Magnesium also connects to Hormone Metabolism and Bone in this graph.
+For each condition, collect the entities that satisfy it. A valid answer lies in the intersection of all those sets. A **partial match** satisfies at least one condition but fails at least one other. A **Bridge-Star** graph gives two candidates shared neighbors and adds distinguishing evidence for the target. In the paper’s example, both Magnesium and Zinc connect to Bone Formation and Thyroid Health. Only Magnesium also connects to Hormone Metabolism and Bone in this graph.
 
 <p align="center"><img src="docs/assets/bridge_star.png" width="530" alt="Magnesium and Zinc with shared and distinguishing neighbors in a Bridge-Star graph"></p>
 
-Bridge-Star accounts for **270,304 questions (95.42%)**. The other 12,985 cover single edges, paths, one-hop stars, two-hop stars and cycles. The [dataset card](dataset_card.md) explains construction, human validation, domain counts and answer uniqueness.
+**270,304 records (95.42%)** carry the Bridge-Star label. The other 12,985 cover single edges, paths, one-hop stars, two-hop stars and cycles. The [dataset card](dataset_card.md) explains construction, human validation, domain counts and answer uniqueness.
 
 <details>
 <summary>How one question breaks down into explicit conditions</summary>
@@ -145,19 +147,19 @@ An explanation that covers only protein and vitamin D satisfies two of the four 
 
 ## Dataset overview
 
-The 189,418 English and 93,871 Chinese questions span general knowledge, medicine and 18 UltraDomain domains. ConSatQA-UD ranges from 129 questions in cooking to 1,957 in philosophy. Comparisons between subsets reflect language, knowledge source and graph structure together.
+The 189,418 English and 93,871 Chinese QA records span general knowledge, medicine and 18 UltraDomain domains. ConSatQA-UD ranges from 129 questions in cooking to 1,957 in philosophy. Comparisons between subsets reflect language, knowledge source and graph structure together.
 
 <details>
 <summary>Table 1 · Subset statistics and all 20 domains</summary>
 
-| Subset | Source | Language | Questions | Mean constraints | Mean entities | Mean evidence triples |
+| Subset | Source | Language | QA records | Mean constraints | Mean entities | Mean evidence triples |
 |---|---|---|---:|---:|---:|---:|
 | ConSatQA-FB | FB15K-237 | English | 176,972 | 3.4 | 5.4 | 6.2 |
 | ConSatQA-UD | UltraDomain via UD-KG | English | 12,446 | 3.8 | 4.7 | 7.1 |
 | ConSatQA-CM | CPubMed-KG | Chinese | 93,871 | 4.1 | 6.1 | 9.6 |
 | **Total** | | | **283,289** | **3.5** | **5.6** | **7.4** |
 
-The averages follow [Table 1](results/table1_subsets.csv) as printed. The [data card](dataset_card.md#composition) explains the difference between the reported total and the weighted mean of the displayed subset values. GraphML files also include contextual relations, so their edge counts cannot serve as semantic constraint counts.
+The figures follow [Table 1](results/table1_subsets.csv). See the [data card](dataset_card.md#composition) for how to interpret the reported means. GraphML edges include contextual relations, so edge counts cannot substitute for semantic constraint counts.
 
 <p align="center"><img src="docs/assets/domain_distribution.png" width="660" alt="Question counts across three subsets and the 18 domains in ConSatQA-UD"></p>
 
@@ -212,7 +214,7 @@ The annotators identified alternative valid answers for **3 of 2,000** questions
 
 1. **Build one passage corpus per subset.** Each RAG system receives the same questions and searches the same supporting passages within that subset. Keep answers, reference graphs, structural labels and question-to-passage mappings out of inference.
 2. **Retrieve and generate.** The five general-purpose RAG baselines each retrieve their top five results. SG-RAG, the task-specific reference system, represents the question’s constraints as a graph and retrieves matching subgraphs from a knowledge graph it builds from the shared passages. GPT 5.6-sol without retrieval serves as the LLM-only baseline.
-3. **Score the answer and explanation separately.** Report Hit@1, precision, recall and F1. Hit@1 checks whether the top answer matches the reference and serves as a proxy for joint satisfaction. For explanations, the Empowerment Score adds logical coherence (0–2) to the fraction of explicit constraints correctly addressed (0–1).
+3. **Score the answer and explanation separately.** Compute **F1 = 2PR/(P + R)** separately for each system and subset, using precision P and recall R as proportions. Report F1 to two decimals. Hit@1 checks whether the top answer matches the reference and serves as a proxy for joint satisfaction. For explanations, the Empowerment Score adds logical coherence (0–2) to the fraction of explicit constraints correctly addressed (0–1).
 
 The [evaluation guide](results/README.md) describes the full benchmark, balanced and additional evaluation sets, scoring and robustness checks. ConSatQA has no official training or development split.
 
@@ -221,7 +223,7 @@ The [evaluation guide](results/README.md) describes the full benchmark, balanced
 
 The systems received no training on ConSatQA. The general-purpose baselines are NaiveRAG, RAPTOR, GraphRAG, KAG and LightRAG. Each uses its own retrieval units. The main evaluation uses GPT 5.6-sol with fixed generation prompts on Ubuntu 22.04 with an RTX 4060 GPU.
 
-**Emp.S = L + C<sub>sat</sub> / C<sub>all</sub>** (Equation 1). A standardized LLM prompt scores coherence *L* from 0 to 2. Divide the number of correctly addressed conditions by the total number of explicit conditions. A coherence score of 1.5 plus coverage of three out of four conditions gives **2.25 out of 3**. On 1,000 sampled questions, Spearman’s correlation with human ratings was **ρ = 0.91** (*p* < 10⁻⁶).
+**Emp.S = L + C<sub>sat</sub> / C<sub>all</sub>** (Equation 1). A standardized LLM prompt scores coherence *L* from 0 to 2. Divide the number of correctly addressed conditions by the total number of explicit conditions. In Figure 1, two responses that rank Magnesium first both receive Hit@1 = 1. At equal coherence, explaining all four constraints instead of just the two shared with Zinc raises Emp.S by 4/4 − 2/4 = 0.5 on the 0–3 scale. On 1,000 sampled questions, Spearman’s correlation with human ratings was **ρ = 0.91** (*p* < 10⁻⁶).
 
 The release omits individual predictions and the original sample IDs. See [reproducibility limits](results/README.md#reproducibility-boundary). Report any exclusions, answer normalization, retrieval settings and sample sizes with new runs.
 
@@ -229,23 +231,23 @@ The release omits individual predictions and the original sample IDs. See [repro
 
 ## Results
 
-The main comparison covers **283,289 questions**. The balanced comparison samples **6,000** of them. The cardinality study adds **500 separate questions**. [Table 3](#main-benchmark) · [Table 4](#structure-balanced-evaluation) · [Table 5](#performance-by-constraint-cardinality) · [Robustness](#robustness-across-evaluation-settings)
+The paper reports results for **283,289 QA records**. The balanced comparison samples **6,000** of them. The cardinality study adds **500 separate questions**. [Table 3](#main-benchmark) · [Table 4](#structure-balanced-evaluation) · [Table 5](#performance-by-constraint-cardinality) · [Robustness](#robustness-across-evaluation-settings)
 
 ### Main benchmark
 
-On ConSatQA-FB, RAPTOR and KAG achieve similar Hit@1 (**41.1%** and **40.8%**) and identical reported F1 (**0.41**). Their Empowerment Scores differ by a full point (**0.13** and **1.13**). GraphRAG trails KAG on Hit@1 (31.8% vs. 40.8%) and leads it on Emp.S (1.43 vs. 1.13).
+On **ConSatQA-UD**, GraphRAG and LightRAG have similar Hit@1 scores (18.9% vs. 18.5%) and the same rounded F1 (0.17). Their explanation scores differ (1.21 vs. 0.82). On **ConSatQA-FB**, RAPTOR ranks above KAG on Hit@1 (43.6% vs. 41.0%) but below it on Emp.S (0.15 vs. 1.13). Ranking systems by answer accuracy alone can obscure differences in explanation quality.
 
-<p align="center"><img src="docs/assets/fb_results.png" width="835" alt="Hit@1 and Empowerment Score for all seven systems on ConSatQA-FB"></p>
+<p align="center"><img src="docs/assets/table3_comparison.png" width="835" alt="Table 3 comparisons on UD and FB. GraphRAG and LightRAG have the same rounded F1 on UD. RAPTOR and KAG reverse rank across metrics on FB."></p>
 
 | Method | ConSatQA-FB Hit@1 | ConSatQA-CM Hit@1 | ConSatQA-UD Hit@1 |
 |---|---:|---:|---:|
-| GPT 5.6-sol without retrieval | 19.1% | 6.5% | 10.0% |
-| NaiveRAG | 14.8% | 14.2% | 14.4% |
-| RAPTOR | 41.1% | 9.5% | 10.7% |
-| GraphRAG | 31.8% | 20.2% | 18.8% |
-| KAG | 40.8% | 30.2% | 24.8% |
-| LightRAG | 20.3% | 14.1% | 17.6% |
-| SG-RAG | **82.5%** | **61.1%** | **61.8%** |
+| GPT 5.6-sol without retrieval | 18.9% | 7.1% | 11.1% |
+| NaiveRAG | 16.7% | 15.2% | 16.4% |
+| RAPTOR | 43.6% | 10.0% | 11.7% |
+| GraphRAG | 33.1% | 21.4% | 18.9% |
+| KAG | 41.0% | 30.3% | 25.8% |
+| LightRAG | 21.3% | 15.3% | 18.5% |
+| SG-RAG | **83.5%** | **62.7%** | **62.4%** |
 
 #### Table 3 · Hit@1, precision, recall, F1 and Emp.S for all three subsets
 
@@ -255,37 +257,37 @@ On ConSatQA-FB, RAPTOR and KAG achieve similar Hit@1 (**41.1%** and **40.8%**) a
 
 | Method | Hit@1 | Precision | Recall | F1 | Emp.S |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT 5.6-sol | 19.1% | 17.8% | 19.2% | 0.18 | 0.41 |
-| NaiveRAG | 14.8% | 14.5% | 15.1% | 0.15 | 0.78 |
-| RAPTOR | 41.1% | 40.6% | 41.1% | 0.41 | 0.13 |
-| GraphRAG | 31.8% | 31.7% | 31.8% | 0.32 | 1.43 |
-| KAG | 40.8% | 40.7% | 40.8% | 0.41 | 1.13 |
-| LightRAG | 20.3% | 20.0% | 20.4% | 0.20 | 0.93 |
-| SG-RAG | 82.5% | 82.5% | 82.5% | 0.82 | 1.86 |
+| GPT 5.6-sol | 18.9% | 20.8% | 20.2% | 0.20 | 0.44 |
+| NaiveRAG | 16.7% | 15.5% | 17.1% | 0.16 | 0.83 |
+| RAPTOR | 43.6% | 42.6% | 44.1% | 0.43 | 0.15 |
+| GraphRAG | 33.1% | 30.7% | 33.6% | 0.32 | 1.44 |
+| KAG | 41.0% | 40.9% | 41.7% | 0.41 | 1.13 |
+| LightRAG | 21.3% | 22.0% | 22.1% | 0.22 | 0.96 |
+| SG-RAG | 83.5% | 83.6% | 83.6% | 0.84 | 1.89 |
 
 **ConSatQA-CM**
 
 | Method | Hit@1 | Precision | Recall | F1 | Emp.S |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT 5.6-sol | 6.5% | 15.3% | 6.5% | 0.09 | 0.19 |
-| NaiveRAG | 14.2% | 8.2% | 17.2% | 0.11 | 0.56 |
-| RAPTOR | 9.5% | 8.7% | 9.5% | 0.09 | 0.10 |
-| GraphRAG | 20.2% | 12.7% | 22.3% | 0.16 | 1.01 |
-| KAG | 30.2% | 30.7% | 30.3% | 0.30 | 1.51 |
-| LightRAG | 14.1% | 8.3% | 17.0% | 0.11 | 0.73 |
-| SG-RAG | 61.1% | 60.5% | 61.2% | 0.61 | 1.64 |
+| GPT 5.6-sol | 7.1% | 17.2% | 7.1% | 0.10 | 0.20 |
+| NaiveRAG | 15.2% | 9.3% | 18.4% | 0.12 | 0.59 |
+| RAPTOR | 10.0% | 9.5% | 11.6% | 0.10 | 0.11 |
+| GraphRAG | 21.4% | 14.7% | 22.7% | 0.18 | 1.11 |
+| KAG | 30.3% | 30.4% | 30.9% | 0.31 | 1.51 |
+| LightRAG | 15.3% | 9.4% | 17.2% | 0.12 | 0.76 |
+| SG-RAG | 62.7% | 62.3% | 62.9% | 0.63 | 1.65 |
 
 **ConSatQA-UD**
 
 | Method | Hit@1 | Precision | Recall | F1 | Emp.S |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT 5.6-sol | 10.0% | 8.4% | 11.1% | 0.10 | 0.28 |
-| NaiveRAG | 14.4% | 12.2% | 15.7% | 0.14 | 0.68 |
-| RAPTOR | 10.7% | 9.7% | 11.4% | 0.10 | 0.12 |
-| GraphRAG | 18.8% | 14.1% | 20.0% | 0.17 | 1.20 |
-| KAG | 24.8% | 25.1% | 25.0% | 0.25 | 1.30 |
-| LightRAG | 17.6% | 14.0% | 18.8% | 0.16 | 0.80 |
-| SG-RAG | 61.8% | 65.0% | 67.5% | 0.66 | 1.61 |
+| GPT 5.6-sol | 11.1% | 9.4% | 12.3% | 0.11 | 0.29 |
+| NaiveRAG | 16.4% | 14.3% | 17.5% | 0.16 | 0.70 |
+| RAPTOR | 11.7% | 10.7% | 12.3% | 0.11 | 0.14 |
+| GraphRAG | 18.9% | 14.6% | 20.1% | 0.17 | 1.21 |
+| KAG | 25.8% | 26.1% | 26.7% | 0.26 | 1.31 |
+| LightRAG | 18.5% | 16.2% | 18.9% | 0.17 | 0.82 |
+| SG-RAG | 62.4% | 66.1% | 66.2% | 0.66 | 1.63 |
 
 Among the five general-purpose systems, RAPTOR leads on ConSatQA-FB Hit@1, while KAG leads on ConSatQA-CM and ConSatQA-UD. SG-RAG has the highest Hit@1 and Emp.S on each subset.
 
@@ -304,11 +306,11 @@ Bridge-Star makes up 95.42% of the full set. [Table 4](results/table4_structure.
 | LightRAG | 87.3% | 16.9% | 19.1% | 16.0% | 17.4% | 18.3% | 29.2% |
 | SG-RAG | 88.5% | 72.3% | 61.9% | 61.7% | 62.0% | 74.9% | 70.2% |
 
-LightRAG leads KAG on single edges (87.3% vs. 85.1%) but trails it on Bridge-Star (18.3% vs. 31.4%). Across all six patterns, SG-RAG reaches **70.2%** macro Hit@1 and KAG **42.7%**. The Hit@1 gap between SG-RAG and KAG widens from **3.4 percentage points** on single edges (88.5% vs. 85.1%) to **43.5 points** on Bridge-Star (74.9% vs. 31.4%).
+LightRAG leads KAG on single edges (87.3% vs. 85.1%) but trails it on Bridge-Star (18.3% vs. 31.4%). Across all six patterns, SG-RAG reaches **70.2%** macro Hit@1 and KAG **42.7%**. The Hit@1 gap between SG-RAG and KAG widens from **3.4 percentage points** on single edges (88.5% vs. 85.1%) to **43.5 points** on Bridge-Star (74.9% vs. 31.4%). The gap ranges from 26.7 to 35.8 points across the other four patterns.
 
 ### Performance by constraint cardinality
 
-[Table 5](results/table5_cardinality.csv) uses **500 additional Bridge-Star questions** from CPubMed-KG, with 100 at each constraint level. They are separate from the 283,289 main questions. Each has one target-specific condition and one to five shared conditions. The first row counts same-type entities in the complete graph satisfying all conditions. The remaining rows report Hit@1.
+[Table 5](results/table5_cardinality.csv) uses **500 additional Bridge-Star questions** from CPubMed-KG, with 100 at each constraint level. They are separate from the 283,289 main QA records. Each has one target-specific condition and one to five shared conditions. The first row counts same-type entities in the complete graph satisfying all conditions. The remaining rows report Hit@1.
 
 | Measure | 2C | 3C | 4C | 5C | 6C |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -321,9 +323,9 @@ LightRAG leads KAG on single edges (87.3% vs. 85.1%) but trails it on Bridge-Sta
 | SG-RAG | 70% | 67% | 68% | 63% | 63% |
 | General-purpose mean | 32.2% | 31.0% | 28.4% | 25.2% | 24.0% |
 
-Mean Hit@1 across the five general-purpose RAG methods falls from **32.2% to 24.0%** as the number of constraints rises from two to six. Each group has about one full match on average (1.02–1.08). The matrix below shows how many more candidates survive when only some conditions apply.
+Mean Hit@1 across the five general-purpose RAG methods falls from **32.2% to 24.0%** as the number of constraints rises from two to six. Each group has about one full match on average (1.02–1.08). SG-RAG leads at every level, with 70% at 2C and 63% at 6C. Counts for any subset of constraints include candidates satisfying all conditions.
 
-#### Mean candidate counts for partial matches
+#### Mean candidate counts by number of constraints applied
 
 For each of the five groups of 100 additional CPubMed-KG questions, count same-type entities in the complete graph. For each question, average across all subsets of the indicated size, then average across the group. The diagonal reproduces the full-match row of Table 5. A dash marks a subset size larger than the question’s constraint count.
 
@@ -347,7 +349,7 @@ On **1,000 sampled questions**, the paper reports that NaiveRAG, GraphRAG, Light
 
 [Read all eight supplementary tables together or download the CSVs](results/supplementary/README.md). The partial-match matrix appears above with Table 5. Expand any experiment below to inspect its measurements.
 
-Compare systems within each supplementary table. These scores are excluded from the averages in Tables 3–5.
+Compare systems within each supplementary table. The generator and budget studies use a sample of 1,000 questions. Table 3 uses GPT 5.6-sol for the main evaluation. Supplementary scores are excluded from the averages in Tables 3–5.
 
 <details>
 <summary>Generator sensitivity · Hit@1 across five generators</summary>
@@ -478,7 +480,7 @@ The gap between SG-RAG and LightRAG is 0.92 percentage points on this external b
 2. **Choose conditions.** Hide the target. Shared conditions make both nodes plausible, and target-specific conditions distinguish the reference answer. The [AUR results](#constraints-and-human-validation) measure how often the graph admits a unique answer.
 3. **Write the question.** Use a fixed template to express all selected conditions in natural language without naming the target. The paper reports GPT 5.6-sol for this step.
 
-The [ConSatQA-FB](scripts/generation/generate_fb_multi_structure_qa.py), [ConSatQA-CM](scripts/generation/generate_cm_multi_structure_qa.py) and [ConSatQA-UD](scripts/generation/generate_ud_multi_structure_qa.py) scripts implement the five complementary patterns. They default to `gpt-4o-mini` and accept `--model`. The [construction guide](docs/construction.md) lists the inputs, dependencies and [extra FB generation pass](scripts/generation/regenerate_fb_single_cycle_diverse_qa.py).
+The [ConSatQA-FB](scripts/generation/generate_fb_multi_structure_qa.py), [ConSatQA-CM](scripts/generation/generate_cm_multi_structure_qa.py) and [ConSatQA-UD](scripts/generation/generate_ud_multi_structure_qa.py) scripts implement the five complementary patterns. Select the paper’s generator explicitly with `--model gpt-5.6-sol`. The helper scripts default to `gpt-4o-mini`. The [construction guide](docs/construction.md) lists the inputs, dependencies and [extra FB generation pass](scripts/generation/regenerate_fb_single_cycle_diverse_qa.py).
 
 For Bridge-Star, the repository provides examples and [illustrative prompts](docs/prompts.md). A complete extractor is unavailable. Each template below uses the target during construction and keeps its name out of the question.
 

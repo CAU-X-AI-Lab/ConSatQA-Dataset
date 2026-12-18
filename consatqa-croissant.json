@@ -61,7 +61,7 @@
     "en": "ConSatQA"
   },
   "description": {
-    "en": "ConSatQA evaluates joint constraint satisfaction in retrieval-augmented generation. Its 283,289 Chinese and English questions span 20 domains and six evidence structures. The release links questions to reference answers, GraphML subgraphs and available supporting passages."
+    "en": "ConSatQA evaluates joint constraint satisfaction in retrieval-augmented generation. Its 283,289 Chinese and English QA records span 20 domains and six graph patterns, with 2–6 explicit semantic constraints per question. Each record links to a GraphML evidence subgraph for checking individual constraints. Records can share a graph."
   },
   "version": "1.0.0",
   "url": "https://github.com/CAU-X-AI-Lab/ConSatQA-Dataset",

@@ -44,6 +44,6 @@ python scripts/generation/generate_ud_multi_structure_qa.py --help
 python scripts/generation/regenerate_fb_single_cycle_diverse_qa.py --help
 ```
 
-Supply `OPENAI_API_KEY` through your environment. The client uses its standard endpoint unless you set `OPENAI_BASE_URL` or pass `--base-url`. Check the destination and the data you are permitted to send before running generation. Model calls can incur charges. The helper scripts default to `gpt-4o-mini`. Choose an available model with `--model` and record its identifier. This default differs from the model reported in the paper.
+Supply `OPENAI_API_KEY` through your environment. The client uses its standard endpoint unless you set `OPENAI_BASE_URL` or pass `--base-url`. Check the destination and the data you are permitted to send before running generation. Model calls can incur charges. For the generator specified in the paper, pass `--model gpt-5.6-sol` and record the model identifier used in your run. The helper scripts default to `gpt-4o-mini` when no model is specified.
 
 Generated files go under `generated/`. Use fresh `--output-root`, `--checkpoint-file` and `--error-log-file` paths for separate experiments. Keep credentials and generated files out of version control. The [release verifier](../scripts/verify_release.py) and [results analysis](../scripts/analyze_results.py) run offline using only the Python standard library.

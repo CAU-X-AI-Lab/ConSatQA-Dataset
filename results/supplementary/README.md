@@ -8,7 +8,7 @@ Each CSV contains the original measurements. Hit@1 is expressed in percent, late
 
 ## Partial constraint matches
 
-For each of the five groups of 100 additional CPubMed-KG questions, count same-type entities in the complete graph. For each question, average across all subsets of the indicated size, then average across the group. The diagonal reproduces the full-match row of Table 5. A dash marks a subset size larger than the question’s constraint count.
+For each of the five groups of 100 additional CPubMed-KG questions, count same-type entities in the complete graph. For each question, average across all subsets of the indicated size, then average across the group. These counts include entities satisfying all constraints. The diagonal reproduces the full-match row of Table 5. A dash marks a subset size larger than the question’s constraint count.
 
 | Total constraints | Apply 1 | Apply 2 | Apply 3 | Apply 4 | Apply 5 | Apply 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

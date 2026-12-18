@@ -6,16 +6,18 @@
 
 ## Composition
 
-| Subset | Source | Language | Questions | Mean constraints | Mean entities | Mean evidence triples |
+| Subset | Source | Language | QA records | Mean constraints | Mean entities | Mean evidence triples |
 |---|---|---|---:|---:|---:|---:|
 | ConSatQA-FB | FB15K-237 | English | 176,972 | 3.4 | 5.4 | 6.2 |
 | ConSatQA-UD | UltraDomain via UD-KG | English | 12,446 | 3.8 | 4.7 | 7.1 |
 | ConSatQA-CM | CPubMed-KG | Chinese | 93,871 | 4.1 | 6.1 | 9.6 |
 | **Total** | | | **283,289** | **3.5** | **5.6** | **7.4** |
 
-These are the figures reported in [Table 1](results/table1_subsets.csv). Its total means are quoted as printed. The displayed subset averages and row counts yield approximately 3.65 constraints per question when weighted by subset size. The rounded shares in Table 2 imply about 3.45. The release lacks a per-question constraint inventory to resolve that difference. Counting GraphML edges would also include contextual relations.
+Each row in a normalized `queries.csv` counts as one QA record. Multiple records can share a question or an evidence graph. Each record has a structural label and a GraphML reference. To check an explanation, identify the explicit constraints in the question and locate the facts that support each one in the reference graph.
 
-There are 189,418 English and 93,871 Chinese questions. General knowledge and medicine each represent one domain, while ConSatQA-UD spans 18 more. The smallest UD domain has 129 questions and the largest has 1,957. See [all 20 counts](statistics/domain_statistics.csv).
+**Interpreting the averages.** [Table 1](results/table1_subsets.csv) reports 3.5 constraints overall. Weighting its displayed subset means by record count gives about 3.65, while the shares in [Table 2](results/table2_constraints.csv) imply 3.45. The public CSVs do not contain the per-record counts needed to reconcile these figures. GraphML edge counts include contextual relations.
+
+There are 189,418 English and 93,871 Chinese QA records. General knowledge and medicine each represent one domain, while ConSatQA-UD spans 18 more. The smallest UD domain has 129 questions and the largest has 1,957. See [all 20 counts](statistics/domain_statistics.csv).
 
 <p align="center"><img src="docs/assets/domain_distribution.png" width="680" alt="Question counts for the three ConSatQA subsets and all 18 UltraDomain domains"></p>
 
@@ -34,7 +36,7 @@ The [construction pipeline](docs/construction.md) extracts six graph patterns, s
 
 <p align="center"><img src="docs/assets/structure_examples.png" width="750" alt="Six graph patterns with target, context and bridge nodes"></p>
 
-A question counts as unique if exactly one entity in the underlying source graph satisfies **all** its explicit constraints. The answer uniqueness ratio (AUR) is the fraction of such questions. Computing it requires the underlying candidate sets. Counting distinct strings in the answer column measures something else.
+The answer uniqueness ratio (AUR) is the fraction of questions for which exactly one entity in the underlying source graph satisfies **all** explicit constraints. Computing it requires the underlying candidate sets. Counting distinct strings in the answer column measures something else.
 
 | Explicit constraints | Share of questions | Mean entities | AUR |
 |---:|---:|---:|---:|
@@ -48,7 +50,7 @@ A question counts as unique if exactly one entity in the underlying source graph
 
 ## Human validation
 
-Three expert annotators assessed 2,000 randomly sampled questions. **Answerability** asks whether the supplied evidence supports an answer. **Constraint correctness** requires support for every explicit constraint. Each criterion had a 98.2% question-level pass rate. Mean fluency was 4.65/5, ambiguity 1.8% and Fleiss’ κ 0.81.
+Three expert annotators assessed 2,000 randomly sampled questions. **Answerability** asks whether the supplied evidence supports an answer. **Constraint correctness** requires at least one supporting evidence triple for every explicit constraint. Each criterion had a 98.2% question-level pass rate. Mean fluency was 4.65/5, ambiguity 1.8% and Fleiss’ κ 0.81.
 
 The audit identified alternative valid answers for 3 of 2,000 questions. Removing individual constraints preserved the same unique answer in 4.7% of audited questions. An explanation should still address every condition. The paper reports voluntary participation with informed consent and no collection of personal or sensitive information from the annotators.
 

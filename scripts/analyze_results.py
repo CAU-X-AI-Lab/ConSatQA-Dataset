@@ -18,8 +18,30 @@ def mean(values):
     return (sum(numbers) / len(numbers)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
 
 
+def check_f1(rows):
+    """Check each method/subset pair using the printed percentages in Table 3."""
+    methods = (*BASELINES, "GPT 5.6-sol", "SG-RAG")
+    expected = {(f"ConSatQA-{subset}", method)
+                for subset in ("FB", "CM", "UD") for method in methods}
+    for row in rows:
+        key = row["dataset"], row["method"]
+        if key not in expected:
+            raise ValueError(f"Unexpected or duplicate Table 3 row: {key}")
+        expected.remove(key)
+        p = Decimal(row["precision_pct"]) / 100
+        r = Decimal(row["recall_pct"]) / 100
+        f1 = 2 * p * r / (p + r) if p + r else Decimal(0)
+        rounded = f1.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        if rounded != Decimal(row["f1"]):
+            raise ValueError(f"{key}: F1 {row['f1']} differs from {rounded} using displayed P and R")
+    if expected:
+        raise ValueError(f"Missing Table 3 rows: {sorted(expected)}")
+
+
 def main():
     main_rows = table("table3_main.csv")
+    check_f1(main_rows)
+    print(f"Table 3 | Verified {len(main_rows)} F1 scores using subset-level precision and recall.")
     for dataset in dict.fromkeys(row["dataset"] for row in main_rows):
         print(f"Table 3 | {dataset}")
         for row in main_rows:
@@ -35,9 +57,9 @@ def main():
             raise ValueError("Expected six structures")
         scores[method] = row
         print(f"{method:12} {mean(row.values())}%")
-    for key, label in (("single_edge", "Single edge"), ("bridge_star", "Bridge-Star")):
+    for key in scores["KAG"]:
         gap = Decimal(scores["SG-RAG"][key]) - Decimal(scores["KAG"][key])
-        print(f"{label} | SG-RAG minus KAG: {gap} percentage points")
+        print(f"{key} | SG-RAG minus KAG: {gap} percentage points")
 
     print("\nTable 5 | Mean Hit@1 across the five general-purpose RAG baselines")
     for row in table("table5_cardinality.csv"):

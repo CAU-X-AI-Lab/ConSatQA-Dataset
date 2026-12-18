@@ -1,6 +1,6 @@
 # ConSatQA evaluation and reported results
 
-The five numbered CSV files reproduce the manuscript tables. [Supplementary tables](supplementary/README.md) cover partial matches, generator and budget sensitivity, graph perturbations, low-frequency domains, timing and Natural Questions. [Archive statistics](../statistics) are computed separately from the released files. Run `python scripts/analyze_results.py` from the repository root to recompute comparisons from the table values. The script requires only the standard library.
+The five numbered CSVs report the paper’s tables. Table 1 lists the [reported means](../dataset_card.md#composition). [Supplementary tables](supplementary/README.md) cover partial matches, generator and budget sensitivity, graph perturbations, low-frequency domains, timing and Natural Questions. [Archive statistics](../statistics) are computed separately from the released files. Run `python scripts/analyze_results.py` from the repository root to recompute comparisons from the table values. It checks all 21 F1 scores against subset-level precision and recall and uses only the Python standard library.
 
 | Table | Scope | File |
 |---|---|---|
@@ -12,7 +12,7 @@ The five numbered CSV files reproduce the manuscript tables. [Supplementary tabl
 
 ## Main evaluation
 
-The paper evaluates all 283,289 questions without training on ConSatQA. Within each subset, RAG systems search a common collection of supporting passages. Each system builds its own index. During inference, present the question and allow retrieval. Withhold gold answers, reference subgraphs, structural labels and mappings to supporting passages. A passage can support several questions. Keep question IDs and file paths out of the text indexed for retrieval.
+The paper evaluates all 283,289 QA records without training on ConSatQA. Within each subset, RAG systems search a common collection of supporting passages. Each system builds its own index. During inference, present the question and allow retrieval. Withhold gold answers, reference subgraphs, structural labels and mappings to supporting passages. A passage can support several questions. Keep question IDs and file paths out of the text indexed for retrieval.
 
 The evaluation distinguishes three groups of systems.
 
@@ -24,15 +24,15 @@ The evaluation distinguishes three groups of systems.
 
 SG-RAG is a task-specific reference for studying explicit constraint modeling. The five-baseline averages include only the general-purpose RAG systems. The main evaluation uses GPT 5.6-sol with fixed generation prompts on Ubuntu 22.04 with an RTX 4060 GPU.
 
-**Answer quality.** Hit@1 measures top-answer correctness against the designated answer. Precision and recall are reported as percentages. F1 is reported on a 0–1 scale. Table 3 preserves the reported F1 values, including rounding. A correct answer alone cannot establish that the explanation addresses every constraint.
+**Answer quality.** Hit@1 checks whether the top answer matches the reference. It serves as an answer-level proxy for joint satisfaction. For each method and subset, convert precision and recall from percentages to proportions and compute $F_1 = 2PR/(P+R)$. Table 3 reports F1 to two decimals. For example, GraphRAG and LightRAG on ConSatQA-UD give approximately 0.1691 and 0.1745 from the displayed inputs. Both round to 0.17.
 
-**Explanation quality.** Equation 1 defines the Empowerment Score for a question with explicit constraints.
+**Explanation quality.** Identify the question’s explicit constraints and locate supporting triples in the reference graph. Use these facts to check retrieved passages and generated explanations after inference. Equation 1 defines the Empowerment Score for a question with explicit constraints.
 
 $$
 \mathrm{Emp.S} = L + \frac{C_{\mathrm{sat}}}{C_{\mathrm{all}}}, \qquad 0 \le L \le 2.
 $$
 
-A standardized LLM prompt scores logical coherence $L$. $C_{\mathrm{all}}$ counts the explicit semantic constraints and $C_{\mathrm{sat}}$ counts those correctly addressed in the explanation. Every requested condition counts, including a condition redundant for identifying the answer. With coherence 1.5 and three of four conditions correctly addressed, the score is 2.25 out of 3. On 1,000 sampled questions the paper reports Spearman’s ρ = 0.91 against human ratings (*p* < 10⁻⁶).
+A standardized LLM prompt scores logical coherence $L$. $C_{\mathrm{all}}$ counts the explicit semantic constraints and $C_{\mathrm{sat}}$ counts those correctly addressed in the explanation. Every requested condition counts, including a condition redundant for identifying the answer. In Figure 1, two responses that rank Magnesium first both receive Hit@1 = 1. One explains only the two conditions shared with Zinc, while the other explains all four. At equal coherence, the difference in Emp.S is 4/4 − 2/4 = 0.5. Emp.S ranges from 0 to 3. On 1,000 sampled questions the paper reports Spearman’s ρ = 0.91 against human ratings (*p* < 10⁻⁶).
 
 ### Results by subset
 
@@ -40,39 +40,41 @@ A standardized LLM prompt scores logical coherence $L$. $C_{\mathrm{all}}$ count
 
 | Method | Hit@1 | Precision | Recall | F1 | Emp.S |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT 5.6-sol | 19.1% | 17.8% | 19.2% | 0.18 | 0.41 |
-| NaiveRAG | 14.8% | 14.5% | 15.1% | 0.15 | 0.78 |
-| RAPTOR | 41.1% | 40.6% | 41.1% | 0.41 | 0.13 |
-| GraphRAG | 31.8% | 31.7% | 31.8% | 0.32 | 1.43 |
-| KAG | 40.8% | 40.7% | 40.8% | 0.41 | 1.13 |
-| LightRAG | 20.3% | 20.0% | 20.4% | 0.20 | 0.93 |
-| SG-RAG | 82.5% | 82.5% | 82.5% | 0.82 | 1.86 |
+| GPT 5.6-sol | 18.9% | 20.8% | 20.2% | 0.20 | 0.44 |
+| NaiveRAG | 16.7% | 15.5% | 17.1% | 0.16 | 0.83 |
+| RAPTOR | 43.6% | 42.6% | 44.1% | 0.43 | 0.15 |
+| GraphRAG | 33.1% | 30.7% | 33.6% | 0.32 | 1.44 |
+| KAG | 41.0% | 40.9% | 41.7% | 0.41 | 1.13 |
+| LightRAG | 21.3% | 22.0% | 22.1% | 0.22 | 0.96 |
+| SG-RAG | 83.5% | 83.6% | 83.6% | 0.84 | 1.89 |
 
 #### ConSatQA-CM
 
 | Method | Hit@1 | Precision | Recall | F1 | Emp.S |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT 5.6-sol | 6.5% | 15.3% | 6.5% | 0.09 | 0.19 |
-| NaiveRAG | 14.2% | 8.2% | 17.2% | 0.11 | 0.56 |
-| RAPTOR | 9.5% | 8.7% | 9.5% | 0.09 | 0.10 |
-| GraphRAG | 20.2% | 12.7% | 22.3% | 0.16 | 1.01 |
-| KAG | 30.2% | 30.7% | 30.3% | 0.30 | 1.51 |
-| LightRAG | 14.1% | 8.3% | 17.0% | 0.11 | 0.73 |
-| SG-RAG | 61.1% | 60.5% | 61.2% | 0.61 | 1.64 |
+| GPT 5.6-sol | 7.1% | 17.2% | 7.1% | 0.10 | 0.20 |
+| NaiveRAG | 15.2% | 9.3% | 18.4% | 0.12 | 0.59 |
+| RAPTOR | 10.0% | 9.5% | 11.6% | 0.10 | 0.11 |
+| GraphRAG | 21.4% | 14.7% | 22.7% | 0.18 | 1.11 |
+| KAG | 30.3% | 30.4% | 30.9% | 0.31 | 1.51 |
+| LightRAG | 15.3% | 9.4% | 17.2% | 0.12 | 0.76 |
+| SG-RAG | 62.7% | 62.3% | 62.9% | 0.63 | 1.65 |
 
 #### ConSatQA-UD
 
 | Method | Hit@1 | Precision | Recall | F1 | Emp.S |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT 5.6-sol | 10.0% | 8.4% | 11.1% | 0.10 | 0.28 |
-| NaiveRAG | 14.4% | 12.2% | 15.7% | 0.14 | 0.68 |
-| RAPTOR | 10.7% | 9.7% | 11.4% | 0.10 | 0.12 |
-| GraphRAG | 18.8% | 14.1% | 20.0% | 0.17 | 1.20 |
-| KAG | 24.8% | 25.1% | 25.0% | 0.25 | 1.30 |
-| LightRAG | 17.6% | 14.0% | 18.8% | 0.16 | 0.80 |
-| SG-RAG | 61.8% | 65.0% | 67.5% | 0.66 | 1.61 |
+| GPT 5.6-sol | 11.1% | 9.4% | 12.3% | 0.11 | 0.29 |
+| NaiveRAG | 16.4% | 14.3% | 17.5% | 0.16 | 0.70 |
+| RAPTOR | 11.7% | 10.7% | 12.3% | 0.11 | 0.14 |
+| GraphRAG | 18.9% | 14.6% | 20.1% | 0.17 | 1.21 |
+| KAG | 25.8% | 26.1% | 26.7% | 0.26 | 1.31 |
+| LightRAG | 18.5% | 16.2% | 18.9% | 0.17 | 0.82 |
+| SG-RAG | 62.4% | 66.1% | 66.2% | 0.66 | 1.63 |
 
-On ConSatQA-FB, RAPTOR leads the five general-purpose baselines on Hit@1. GraphRAG has the highest Emp.S among those five despite trailing both RAPTOR and KAG in answer accuracy. KAG leads those five in both metrics on ConSatQA-CM and ConSatQA-UD. SG-RAG has the highest Hit@1 and Emp.S on each subset. On ConSatQA-FB, RAPTOR and KAG have comparable Hit@1 (41.1% and 40.8%) and identical reported F1 (0.41), yet their Emp.S scores differ by a full point (0.13 and 1.13).
+SG-RAG has the highest Hit@1 and Emp.S across all three subsets. Among the five general-purpose systems, RAPTOR leads on FB Hit@1 and KAG leads on CM and UD Hit@1.
+
+On **ConSatQA-UD**, GraphRAG and LightRAG have similar Hit@1 scores (18.9% vs. 18.5%) and the same rounded F1 (0.17). Their explanation scores differ (1.21 vs. 0.82). On **ConSatQA-FB**, RAPTOR ranks above KAG on Hit@1 (43.6% vs. 41.0%) but below it on Emp.S (0.15 vs. 1.13). Ranking systems by answer accuracy alone can obscure differences in explanation quality.
 
 ## Structure-balanced evaluation
 
@@ -87,7 +89,7 @@ The full benchmark is dominated by Bridge-Star. Table 4 samples 1,000 questions 
 | LightRAG | 87.3% | 16.9% | 19.1% | 16.0% | 17.4% | 18.3% | 29.2% |
 | SG-RAG | 88.5% | 72.3% | 61.9% | 61.7% | 62.0% | 74.9% | 70.2% |
 
-The ordering of LightRAG and KAG reverses between single-edge (87.3% vs. 85.1%) and Bridge-Star questions (18.3% vs. 31.4%). SG-RAG and KAG reach 70.2% and 42.7% macro Hit@1 when the six patterns carry equal weight. The Hit@1 gap between SG-RAG and KAG widens from **3.4 percentage points** on single edges (88.5% vs. 85.1%) to **43.5 points** on Bridge-Star (74.9% vs. 31.4%).
+The ordering of LightRAG and KAG reverses between single-edge (87.3% vs. 85.1%) and Bridge-Star questions (18.3% vs. 31.4%). SG-RAG and KAG reach 70.2% and 42.7% macro Hit@1 when the six patterns carry equal weight. The Hit@1 gap between SG-RAG and KAG widens from **3.4 percentage points** on single edges (88.5% vs. 85.1%) to **43.5 points** on Bridge-Star (74.9% vs. 31.4%). The gap ranges from 26.7 to 35.8 points across the other four patterns.
 
 ## Constraint cardinality
 
@@ -104,11 +106,11 @@ Table 5 uses **500 additional** Bridge-Star questions drawn from CPubMed-KG. The
 | SG-RAG | 70% | 67% | 68% | 63% | 63% |
 | General-purpose mean | 32.2% | 31.0% | 28.4% | 25.2% | 24.0% |
 
-The mean weights NaiveRAG, RAPTOR, GraphRAG, KAG and LightRAG equally. SG-RAG is reported separately. It falls **8.2 percentage points** between two and six constraints while the full-match means stay within 1.02–1.08. The trend in the mean need not hold at every step for every method.
+Mean Hit@1 across NaiveRAG, RAPTOR, GraphRAG, KAG and LightRAG falls from 32.2% (2C) to 24.0% (6C), a drop of **8.2 percentage points**. Mean full-match counts range from 1.02 to 1.08. SG-RAG leads at every level and drops **7.0 points**, from 70% to 63%.
 
 ### Candidate counts for every subset size
 
-For each of the five groups of 100 additional CPubMed-KG questions, count same-type entities in the complete graph. For each question, average across all subsets of the indicated size, then average across the group. The diagonal reproduces the full-match row of Table 5. A dash marks a subset size larger than the question’s constraint count.
+For each of the five groups of 100 additional CPubMed-KG questions, count same-type entities in the complete graph. For each question, average across all subsets of the indicated size, then average across the group. These counts include entities satisfying all constraints. The diagonal reproduces the full-match row of Table 5. A dash marks a subset size larger than the question’s constraint count.
 
 | Total constraints | Apply 1 | Apply 2 | Apply 3 | Apply 4 | Apply 5 | Apply 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -122,12 +124,14 @@ For the same six-constraint questions, two conditions leave 109.37 candidates on
 
 ## Robustness
 
+The generator and budget checks use 1,000 sampled questions. The budget comparison fixes the generator at GPT-5.1. The main evaluation in Table 3 uses GPT 5.6-sol.
+
 - **Generator choice.** On 1,000 sampled questions, NaiveRAG, GraphRAG, LightRAG and SG-RAG retained their relative rankings across five generators with each method’s evidence and prompts fixed.
 - **Retrieval budget.** Moving from five to ten results improved general-purpose baselines by 0.2–0.7 percentage points. SG-RAG was excluded because it retrieves matching subgraphs without a fixed top-k budget.
 
 ## Supplementary experiments
 
-Compare systems within each supplementary table. These scores are excluded from the averages in Tables 3–5.
+Compare systems within each supplementary table. Supplementary scores are excluded from the averages in Tables 3–5.
 
 [Open all eight tables and their CSV files](supplementary/README.md)
 
